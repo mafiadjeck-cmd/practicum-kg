@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Практикум — бухгалтерские курсы в Бишкеке</title>
-  <meta name="description" content="Курсы бухучёта, 1С и налогообложения, бухгалтерские услуги и консультации в Бишкеке.">
+  <title data-home-metadata>Практикум — бухгалтерские курсы и услуги в Бишкеке</title>
+  <meta data-home-metadata name="description" content="Бухучёт, 1С и налоги с нуля в Бишкеке. Очные курсы, учебные материалы и бухгалтерское сопровождение бизнеса. Ул. Токтогула, 208/1.">
+  <link data-home-metadata rel="canonical" href="https://practicum.kg/">
+  <meta data-home-metadata property="og:type" content="website">
+  <meta data-home-metadata property="og:title" content="Практикум — бухгалтерские курсы и услуги в Бишкеке">
+  <meta data-home-metadata property="og:description" content="Бухучёт, 1С и налоги с нуля в Бишкеке. Очные курсы, учебные материалы и бухгалтерское сопровождение бизнеса. Ул. Токтогула, 208/1.">
+  <meta data-home-metadata property="og:url" content="https://practicum.kg/">
+  <script data-home-metadata type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://practicum.kg/#organization","name":"Практикум","legalName":"ОсОО «Практикум»","url":"https://practicum.kg/","telephone":"+996220622221","address":{"@type":"PostalAddress","streetAddress":"ул. Токтогула, 208/1","addressLocality":"Бишкек","addressCountry":"KG"},"hasMap":"https://2gis.kg/bishkek/firm/70000001089574839","sameAs":["https://www.instagram.com/practikum_buhgalter.kg/"]}</script>
   <noscript><meta http-equiv="refresh" content="0;url=base.html"></noscript>
   <style>
     body{margin:0;background:#f2f5f7;color:#041f32;font:17px/1.5 system-ui,sans-serif}
@@ -14,15 +20,20 @@
 </head>
 <body>
   <main>
-    <h1>Практикум</h1>
-    <p>Бухгалтерские курсы и услуги в Бишкеке</p>
-    <a href="base.html">Открыть сайт</a>
+    <h1>Бухгалтерские курсы и услуги в Бишкеке</h1>
+    <p>Учебный центр «Практикум». Очные занятия по бухучёту, 1С и налогам с нуля. Для бизнеса предлагаем бухгалтерское сопровождение и консультации.</p>
+    <nav aria-label="Разделы сайта">
+      <a href="kurs/">Программа курса</a> · <a href="materials.html">Учебные материалы</a>
+    </nav>
+    <p><a href="base.html" data-site-fallback>Открыть сайт</a></p>
+    <p>Бишкек, ул. Токтогула, 208/1 · <a href="tel:+996220622221">+996 220 622 221</a></p>
   </main>
   <script>
     (async function loadSite() {
       const layout = '<meta name="praktikum-content" content="groups-and-lessons-3">';
       const fallback = new URL('base.html', location.href);
-      const directLink = document.querySelector('main a');
+      const directLink = document.querySelector('[data-site-fallback]');
+      const metadata = Array.from(document.querySelectorAll('[data-home-metadata]'), tag => tag.outerHTML).join('\n');
       directLink.href = fallback.href + location.search + location.hash;
       async function read(url, timeout) {
         const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(timeout) });
@@ -42,6 +53,16 @@
         html = html
           .replace('data-content-key="text-009">Бухучёт, 1С и налоги с нуля за 1,5 месяца</span>', 'data-content-key="text-009">Бухучёт, 1С и налоги с нуля.</span>')
           .replace('data-content-key="text-010">Бухгалтердик эсеп, 1С жана салыктар — нөлдөн баштап 1,5 айда</span>', 'data-content-key="text-010">Бухгалтердик эсеп, 1С жана салыктар — нөлдөн баштап.</span>');
+        // Refresh search metadata even when the CMS returns an older publication.
+        html = html.replace(/<head>([\s\S]*?)<\/head>/i, (_, head) => {
+          const currentHead = head
+            .replace(/<!-- practicum-site-head -->[\s\S]*?<!-- \/practicum-site-head -->/, '')
+            .replace(/<title>[\s\S]*?<\/title>|<meta\b[^>]*\bname="description"[^>]*>/gi, '');
+          return '<head>' + currentHead + metadata + '<script defer src="/analytics.js"><\/script></head>';
+        });
+        if (!html.includes('href="/privacy.html"')) {
+          html = html.replace(/<div class="foot-links">/, '$&<a href="/privacy.html">Конфиденциальность / Купуялык</a>');
+        }
         document.open();
         document.write(html);
         document.close();
