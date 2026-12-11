@@ -47,7 +47,7 @@
         try {
           html = await read('https://praktikum-cms-api.onrender.com/site', 2200);
         } catch {
-          html = await read(fallback, 5000);
+          html = (await read(fallback, 5000)).replace(/<html\b/i, '<html data-enrollment-fallback');
         }
         // Previously published CMS copies can still contain the old headline.
         html = html
@@ -57,9 +57,9 @@
         html = html.replace(/<head>([\s\S]*?)<\/head>/i, (_, head) => {
           const currentHead = head
             .replace(/<!-- practicum-site-head -->[\s\S]*?<!-- \/practicum-site-head -->/, '')
-            .replace(/<title>[\s\S]*?<\/title>|<meta\b[^>]*\bname="description"[^>]*>/gi, '');
-          const enrollment = currentHead.includes('data-enrollment-script') ? '' :
-            '<script defer data-enrollment-script src="/enrollment.js?v=1"><\/script>';
+            .replace(/<title>[\s\S]*?<\/title>|<meta\b[^>]*\bname="description"[^>]*>/gi, '')
+            .replace(/<script\b[^>]*\sdata-enrollment-script\b[^>]*>\s*<\/script>/gi, '');
+          const enrollment = '<script defer data-enrollment-script src="/enrollment.js?v=2"><\/script>';
           return '<head>' + currentHead + metadata + '<script defer src="/analytics.js"><\/script>' + enrollment + '</head>';
         });
         if (!html.includes('href="/privacy.html"')) {

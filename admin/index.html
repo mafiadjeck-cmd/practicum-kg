@@ -176,7 +176,7 @@ function buildHtml(){syncContacts();const d=new DOMParser().parseFromString(orig
 const enrollmentScript=d.querySelector('script[data-enrollment-script]')||d.createElement('script');
 enrollmentScript.setAttribute('data-enrollment-script','');
 enrollmentScript.defer=true;
-enrollmentScript.src=new URL('../enrollment.js?v=1',location.href).href;
+enrollmentScript.src=new URL('../enrollment.js?v=2',location.href).href;
 d.head.append(enrollmentScript);
 let out='<!DOCTYPE html>\n'+d.documentElement.outerHTML;const old=baseData.settings,n=state.settings;out=replaceAllSafe(out,`https://wa.me/${old.whatsapp}`,`https://wa.me/${n.whatsapp}`);out=replaceAllSafe(out,`tel:${old.phone}`,`tel:${n.phone}`);out=replaceAllSafe(out,old.phoneLabel,n.phoneLabel);out=replaceAllSafe(out,old.addressKy,n.addressKy);out=replaceAllSafe(out,old.address,n.address);out=replaceAllSafe(out,old.instagram,n.instagram);out=replaceAllSafe(out,old.threads,n.threads);return out}
 function preview(){const url=new URL('../materials.html',location.href).href;const html=buildHtml().replace(/href="materials\.html([#?])/g,(_,suffix)=>'href="'+url+suffix);const u=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000);snapshot('Предпросмотр')}

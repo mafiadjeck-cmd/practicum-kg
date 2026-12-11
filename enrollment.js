@@ -5,11 +5,11 @@
   const siteData = document.getElementById('site-data');
   let groups;
   try {
-    if (siteData) {
+    if (siteData && !document.documentElement.hasAttribute('data-enrollment-fallback')) {
       groups = JSON.parse(siteData.textContent).groups;
     } else {
       const response = await fetch('https://praktikum-cms-api.onrender.com/enrollment', {
-        cache: 'no-store', signal: AbortSignal.timeout(5500),
+        cache: 'no-store', signal: AbortSignal.timeout(60000),
       });
       if (!response.ok) return;
       ({ groups } = await response.json());
