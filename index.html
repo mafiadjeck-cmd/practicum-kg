@@ -12,7 +12,7 @@
   <meta data-home-metadata property="og:description" content="Бухучёт, 1С и налоги с нуля в Бишкеке. Очные курсы, учебные материалы и бухгалтерское сопровождение бизнеса. Ул. Токтогула, 208/1.">
   <meta data-home-metadata property="og:url" content="https://practicum.kg/">
   <meta data-home-metadata property="og:site_name" content="Практикум">
-<script data-home-metadata type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://practicum.kg/#website","url":"https://practicum.kg/","name":"Практикум","alternateName":"Практикум Бишкек","publisher":{"@id":"https://practicum.kg/#organization"}},{"@type":"EducationalOrganization","@id":"https://practicum.kg/#organization","name":"Практикум","legalName":"ОсОО «Практикум»","url":"https://practicum.kg/","telephone":"+996220622221","address":{"@type":"PostalAddress","streetAddress":"ул. Токтогула, 208/1","addressLocality":"Бишкек","addressCountry":"KG"},"sameAs":["https://www.instagram.com/practikum_buhgalter.kg/","https://2gis.kg/bishkek/firm/70000001089574839"],"logo":"https://practicum.kg/kurs/logo.jpg"}]}</script>
+<script data-home-metadata type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://practicum.kg/#website","url":"https://practicum.kg/","name":"Практикум","alternateName":"Практикум Бишкек","publisher":{"@id":"https://practicum.kg/#organization"}},{"@type":"EducationalOrganization","@id":"https://practicum.kg/#organization","name":"Практикум","legalName":"ОсОО «Практикум»","url":"https://practicum.kg/","telephone":"+996220975266","contactPoint":[{"@type":"ContactPoint","telephone":"+996220975266","contactType":"course enrollment"},{"@type":"ContactPoint","telephone":"+996550632221","contactType":"accounting services"}],"address":{"@type":"PostalAddress","streetAddress":"ул. Токтогула, 208/1","addressLocality":"Бишкек","addressCountry":"KG"},"sameAs":["https://www.instagram.com/practikum_buhgalter.kg/","https://2gis.kg/bishkek/firm/70000001089574839"],"logo":"https://practicum.kg/kurs/logo.jpg"}]}</script>
   <style>
     body{margin:0;background:#f2f5f7;color:#041f32;font:17px/1.5 system-ui,sans-serif}
     main{max-width:45rem;padding:3rem 1.5rem;margin:auto}
@@ -42,10 +42,13 @@
     </section>
     <section id="contacts">
       <h2>Как связаться с «Практикумом»</h2>
-      <p><a href="https://2gis.kg/bishkek/firm/70000001089574839">Бишкек, ул. Токтогула, 208/1</a> · <a href="tel:+996220622221">+996 220 622 221</a> · <a href="https://wa.me/996220622221">WhatsApp</a></p>
+      <p><a href="https://2gis.kg/bishkek/firm/70000001089574839">Бишкек, ул. Токтогула, 208/1</a></p>
+      <p>Курсы · <a href="tel:+996220975266">+996 220 975 266</a> · <a href="https://wa.me/996220975266">WhatsApp</a></p>
+      <p>Аутсорсинг · <a href="tel:+996550632221">+996 550 632 221</a> · <a href="https://wa.me/996550632221">WhatsApp</a></p>
     </section>
     <p><a href="/base.html" data-site-fallback>Открыть все разделы сайта</a></p>
   </main>
+  <script src="/site-contacts.js?v=1"></script>
   <script>
     (async function loadSite() {
       const layout = '<meta name="praktikum-content" content="groups-and-lessons-3">';
@@ -67,6 +70,7 @@
         } catch {
           html = (await read(fallback, 5000)).replace(/<html\b/i, '<html data-enrollment-fallback');
         }
+        html = PraktikumContacts.upgradeHome(html);
         // Previously published CMS copies can still contain the old headline.
         html = html
           .replace('data-content-key="text-009">Бухучёт, 1С и налоги с нуля за 1,5 месяца</span>', 'data-content-key="text-009">Бухучёт, 1С и налоги с нуля.</span>')
