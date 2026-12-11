@@ -11,8 +11,8 @@
   <meta data-home-metadata property="og:title" content="Практикум — бухгалтерские курсы и услуги в Бишкеке">
   <meta data-home-metadata property="og:description" content="Бухучёт, 1С и налоги с нуля в Бишкеке. Очные курсы, учебные материалы и бухгалтерское сопровождение бизнеса. Ул. Токтогула, 208/1.">
   <meta data-home-metadata property="og:url" content="https://practicum.kg/">
-  <script data-home-metadata type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://practicum.kg/#organization","name":"Практикум","legalName":"ОсОО «Практикум»","url":"https://practicum.kg/","telephone":"+996220622221","address":{"@type":"PostalAddress","streetAddress":"ул. Токтогула, 208/1","addressLocality":"Бишкек","addressCountry":"KG"},"hasMap":"https://2gis.kg/bishkek/firm/70000001089574839","sameAs":["https://www.instagram.com/practikum_buhgalter.kg/"]}</script>
-  <noscript><meta http-equiv="refresh" content="0;url=base.html"></noscript>
+  <meta data-home-metadata property="og:site_name" content="Практикум">
+<script data-home-metadata type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://practicum.kg/#website","url":"https://practicum.kg/","name":"Практикум","alternateName":"Практикум Бишкек","publisher":{"@id":"https://practicum.kg/#organization"}},{"@type":"EducationalOrganization","@id":"https://practicum.kg/#organization","name":"Практикум","legalName":"ОсОО «Практикум»","url":"https://practicum.kg/","telephone":"+996220622221","address":{"@type":"PostalAddress","streetAddress":"ул. Токтогула, 208/1","addressLocality":"Бишкек","addressCountry":"KG"},"sameAs":["https://www.instagram.com/practikum_buhgalter.kg/","https://2gis.kg/bishkek/firm/70000001089574839"],"logo":"https://practicum.kg/kurs/logo.jpg"}]}</script>
   <style>
     body{margin:0;background:#f2f5f7;color:#041f32;font:17px/1.5 system-ui,sans-serif}
     main{max-width:45rem;padding:3rem 1.5rem;margin:auto}
@@ -22,12 +22,28 @@
 <body>
   <main>
     <h1>Бухгалтерские курсы и услуги в Бишкеке</h1>
-    <p>Учебный центр «Практикум». Очные занятия по бухучёту, 1С и налогам с нуля. Для бизнеса предлагаем бухгалтерское сопровождение и консультации.</p>
+    <p>Учебный центр «Практикум» в Бишкеке проводит очные курсы по бухгалтерскому учёту, 1С и налогам и консультирует предпринимателей по ведению учёта.</p>
     <nav aria-label="Разделы сайта">
-      <a href="kurs/">Программа курса</a> · <a href="materials.html">Учебные материалы</a>
+      <a href="/kurs/">Курс бухгалтерии с нуля</a> · <a href="/materials.html">Учебные материалы</a> · <a href="#contacts">Контакты</a>
     </nav>
-    <p><a href="base.html" data-site-fallback>Открыть сайт</a></p>
-    <p>Бишкек, ул. Токтогула, 208/1 · <a href="tel:+996220622221">+996 220 622 221</a></p>
+    <section>
+      <h2>Курс «Бухгалтерия 3 в 1»</h2>
+      <p>На очных занятиях разбираем проводки, первичные документы, отчётность и налоги Кыргызстана. Практикуемся в 1С:Предприятии 8.3 на примерах покупок, продаж, склада и расчёта зарплаты.</p>
+      <p><a href="/kurs/">Посмотреть программу, расписание и условия записи</a></p>
+    </section>
+    <section>
+      <h2>Бухгалтерские услуги для бизнеса</h2>
+      <p>Сопровождение бухгалтерского учёта и консультации по документам, 1С и отчётности. Объём работы можно обсудить со специалистом «Практикума».</p>
+    </section>
+    <section>
+      <h2>Учебные материалы для бухгалтера</h2>
+      <p>Практические разборы по ЭСФ 2.0 и учёту импорта в Кыргызстане, памятка для сверки и шаблон реестра документов. <a href="/materials.html">Открыть материалы</a></p>
+    </section>
+    <section id="contacts">
+      <h2>Как связаться с «Практикумом»</h2>
+      <p><a href="https://2gis.kg/bishkek/firm/70000001089574839">Бишкек, ул. Токтогула, 208/1</a> · <a href="tel:+996220622221">+996 220 622 221</a> · <a href="https://wa.me/996220622221">WhatsApp</a></p>
+    </section>
+    <p><a href="/base.html" data-site-fallback>Открыть все разделы сайта</a></p>
   </main>
   <script>
     (async function loadSite() {
@@ -59,10 +75,15 @@
           const currentHead = head
             .replace(/<!-- practicum-site-head -->[\s\S]*?<!-- \/practicum-site-head -->/, '')
             .replace(/<title>[\s\S]*?<\/title>|<meta\b[^>]*\bname="description"[^>]*>/gi, '')
+            .replace(/<link\b[^>]*\srel=["']canonical["'][^>]*>/gi, '')
             .replace(/<script\b[^>]*\sdata-enrollment-script\b[^>]*>\s*<\/script>/gi, '');
           const enrollment = '<script defer data-enrollment-script src="/enrollment.js?v=2"><\/script>';
           return '<head>' + currentHead + metadata + '<script defer src="/analytics.js"><\/script>' + enrollment + '</head>';
         });
+        if (!html.includes('data-course-page-link')) {
+          html = html.replace(/<li><a class="directory-link" href="#groups">[\s\S]*?<\/li>/,
+            link => link + "<li data-course-page-link><a class=\"directory-link\" href=\"/kurs/\"><span class=\"i18n ru\">Расписание и запись на курс</span><span class=\"i18n ky\">Сабак жадыбалы жана курска жазылуу</span></a></li>");
+        }
         if (!html.includes('href="/privacy.html"')) {
           html = html.replace(/<div class="foot-links">/, '$&<a href="/privacy.html">Конфиденциальность / Купуялык</a>');
         }
@@ -74,7 +95,7 @@
           catch {}
         });
       } catch {
-        location.replace(directLink.href);
+        // Keep the initial page available if the detailed layout cannot load.
       }
     })();
   </script>
