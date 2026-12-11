@@ -921,7 +921,7 @@ html[lang-mode="ky"] .hero h1{max-width:26ch;font-size:clamp(32px,3.7vw,55px)}
         <div class="side-row"><dt><span class="i18n ru" data-content-key="text-113">День</span><span class="i18n ky" data-content-key="text-114">Күндүз</span></dt><dd class="mono">13:00–16:00</dd></div>
         <div class="side-row"><dt><span class="i18n ru" data-content-key="text-115">Вечер</span><span class="i18n ky" data-content-key="text-116">Кечинде</span></dt><dd class="mono">17:00–20:00</dd></div>
         <div class="side-row"><dt><span class="i18n ru" data-content-key="text-101">Формат</span><span class="i18n ky" data-content-key="text-102">Формат</span></dt><dd><span class="i18n ru" data-content-key="text-103">офлайн</span><span class="i18n ky" data-content-key="text-104">офлайн</span></dd></div>
-        <div class="side-row"><dt><span class="i18n ru" data-content-key="text-107">Длительность</span><span class="i18n ky" data-content-key="text-108">Узактыгы</span></dt><dd><span class="i18n ru" data-content-key="text-109">1,5 месяца</span><span class="i18n ky" data-content-key="text-110">1,5 ай</span></dd></div>
+        <div class="side-row"><dt><span class="i18n ru" data-content-key="text-107">Длительность</span><span class="i18n ky" data-content-key="text-108">Узактыгы</span></dt><dd><span class="i18n ru" data-content-key="text-109">1 месяц</span><span class="i18n ky" data-content-key="text-110">1 ай</span></dd></div>
         <div class="side-row"><dt><span class="i18n ru" data-content-key="text-105">Адрес</span><span class="i18n ky" data-content-key="text-106">Дарек</span></dt><dd><a href="https://2gis.kg/bishkek/firm/70000001089574839" target="_blank" rel="noopener"><span class="i18n ru">Бишкек, ул. Токтогула, 208/1</span><span class="i18n ky">Бишкек, Токтогул көчөсү, 208/1</span></a></dd></div>
       </dl>
       <div class="price-note"><span class="i18n ru">Стоимость уточняйте в WhatsApp. Дата следующего старта пока не определена. Напишите нам, чтобы подобрать группу.</span><span class="i18n ky">Баасын WhatsApp аркылуу тактаңыз. Кийинки топтун башталыш күнү азырынча аныктала элек. Топ тандоо үчүн бизге жазыңыз.</span></div>
@@ -1398,12 +1398,12 @@ html[lang-mode="ky"] .hero h1{max-width:26ch;font-size:clamp(32px,3.7vw,55px)}
 
   const programs = {
     basics: {
-      title: { ru: 'Бухгалтерия с нуля · 3 в 1', ky: 'Бухгалтердик эсеп нөлдөн · 3 в 1' },
+      title: { ru: 'Бухгалтер на едином налоге 3 в 1 - офлайн', ky: 'Бирдиктүү салык боюнча бухгалтер 3 в 1 - офлайн' },
       description: { ru: 'Бухучёт, налоги и практические занятия в 1С. Для тех, кто начинает с нуля.', ky: 'Бухгалтердик эсеп, салыктар жана 1С боюнча практика. Жаңы баштагандар үчүн.' },
-      format: 'onsite', duration: { ru: '1,5 месяца', ky: '1,5 ай' }, link: '#course'
+      format: 'onsite', duration: { ru: '1 месяц', ky: '1 ай' }, link: '#course'
     },
     singleTax: {
-      title: { ru: 'Бухгалтер на едином налоге', ky: 'Бирдиктүү салык боюнча бухгалтер' },
+      title: { ru: 'Бухгалтер на едином налоге 3 в 1 - онлайн', ky: 'Бирдиктүү салык боюнча бухгалтер 3 в 1 - онлайн' },
       description: { ru: 'Живые занятия в Zoom, задания с обратной связью и записи уроков.', ky: 'Zoom аркылуу түз сабактар, мугалим текшере турган тапшырмалар жана сабактардын жазуулары.' },
       format: 'online', duration: { ru: '1 месяц', ky: '1 ай' }, link: 'https://www.instagram.com/p/DfldxuHRdwB/'
     },
@@ -1565,6 +1565,9 @@ html[lang-mode="ky"] .hero h1{max-width:26ch;font-size:clamp(32px,3.7vw,55px)}
     }
     const start=group?new Intl.DateTimeFormat(language(),{dateStyle:'long',timeZone:'UTC'}).format(new Date(group.start+'T00:00:00Z')):'';
     if(group){
+      if(program===groupContent.programs.basics || program===groupContent.programs.singleTax){
+        addDetail(wording('Длительность','Узактыгы'),t(program.duration));
+      }
       addDetail(wording('Старт','Башталышы'),start);
       addDetail(wording('Занятия','Сабактар'),language()==='ky'?group.scheduleKy:group.scheduleRu);
       addDetail(wording('Стоимость','Баасы'),new Intl.NumberFormat(language()).format(Number(group.price))+' сом');

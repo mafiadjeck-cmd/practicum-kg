@@ -71,6 +71,18 @@
         html = html
           .replace('data-content-key="text-009">Бухучёт, 1С и налоги с нуля за 1,5 месяца</span>', 'data-content-key="text-009">Бухучёт, 1С и налоги с нуля.</span>')
           .replace('data-content-key="text-010">Бухгалтердик эсеп, 1С жана салыктар — нөлдөн баштап 1,5 айда</span>', 'data-content-key="text-010">Бухгалтердик эсеп, 1С жана салыктар — нөлдөн баштап.</span>');
+        // Update the two course cards in older publications without republishing their group data.
+        html = html
+          .replace("ru: 'Бухгалтерия с нуля · 3 в 1', ky: 'Бухгалтердик эсеп нөлдөн · 3 в 1'",
+            "ru: 'Бухгалтер на едином налоге 3 в 1 - офлайн', ky: 'Бирдиктүү салык боюнча бухгалтер 3 в 1 - офлайн'")
+          .replace("ru: 'Бухгалтер на едином налоге', ky: 'Бирдиктүү салык боюнча бухгалтер'",
+            "ru: 'Бухгалтер на едином налоге 3 в 1 - онлайн', ky: 'Бирдиктүү салык боюнча бухгалтер 3 в 1 - онлайн'")
+          .replace("format: 'onsite', duration: { ru: '1,5 месяца', ky: '1,5 ай' }",
+            "format: 'onsite', duration: { ru: '1 месяц', ky: '1 ай' }")
+          .replace('data-content-key="text-109">1,5 месяца</span>', 'data-content-key="text-109">1 месяц</span>')
+          .replace('data-content-key="text-110">1,5 ай</span>', 'data-content-key="text-110">1 ай</span>')
+          .replace(/if\(group\)\{(\s+)(?=addDetail\(wording\('Старт','Башталышы'\),start\);)/,
+            '$&if(program===groupContent.programs.basics || program===groupContent.programs.singleTax){$1  addDetail(wording(\'Длительность\',\'Узактыгы\'),t(program.duration));$1}$1');
         // Refresh search metadata even when the CMS returns an older publication.
         html = html.replace(/<head>([\s\S]*?)<\/head>/i, (_, head) => {
           const currentHead = head
