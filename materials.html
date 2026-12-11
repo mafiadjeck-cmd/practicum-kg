@@ -58,7 +58,7 @@
   </div></header>
   <main class="wrap">
     <a data-home href="./#library"><span class="i18n ru">← Библиотека бухгалтера</span><span class="i18n ky">← Бухгалтердин китепканасы</span></a>
-    <h1><span class="i18n ru">Разборы из практики</span><span class="i18n ky">Практикалык талдоолор</span></h1>
+    <h1><span class="i18n ru">ЭСФ 2.0 и учёт импорта в Кыргызстане</span><span class="i18n ky">Кыргызстанда ЭЭФ 2.0 жана импорттун эсеби</span></h1>
     <p class="lede"><span class="i18n ru">Две рабочие ситуации, которые можно разобрать самостоятельно. Шаблоны заполняются на учебных данных.</span><span class="i18n ky">Өз алдынча талдай турган эки иш жагдайы. Калыптарды окуу маалыматтары менен толтуруңуз.</span></p>
     <nav aria-label="Разборы / Талдоолор"><ul>
       <li><a href="#esf"><span class="i18n ru">Расхождение в ЭСФ</span><span class="i18n ky">ЭЭФтеги айырма</span></a></li>
@@ -101,8 +101,8 @@
       </div>
     </article>
     <div class="actions">
-      <a class="action" data-home href="./#groups"><span class="i18n ru">Посмотреть курсы и ближайшие группы</span><span class="i18n ky">Курстарды жана жакынкы топторду көрүү</span></a>
-      <a data-home href="./#accounting-services"><span class="i18n ru">Обсудить задачу с бухгалтером</span><span class="i18n ky">Маселени бухгалтер менен талкуулоо</span></a>
+      <a class="action" data-site-link href="/kurs/"><span class="i18n ru">Посмотреть программу курса бухгалтерии</span><span class="i18n ky">Бухгалтердик эсеп курсунун программасын көрүү</span></a>
+      <a data-site-link href="/uslugi/"><span class="i18n ru">Обсудить задачу с бухгалтером</span><span class="i18n ky">Маселени бухгалтер менен талкуулоо</span></a>
     </div>
   </main>
   <footer><div class="wrap">Практикум · Бишкек · <a href="/privacy.html">Конфиденциальность / Купуялык</a></div></footer>
@@ -117,9 +117,10 @@
         else link.removeAttribute('aria-current');
       }
     }
-    for (const link of document.querySelectorAll('[data-home]')) {
-      const fragment = new URL(link.href).hash;
-      link.setAttribute('href', './?lang=' + lang + fragment);
+    for (const link of document.querySelectorAll('[data-home], [data-site-link]')) {
+      const url = new URL(link.href);
+      if (lang === 'ky') url.searchParams.set('lang', lang);
+      link.href = url.href;
     }
     updateLinks();
     window.addEventListener('hashchange', updateLinks);
