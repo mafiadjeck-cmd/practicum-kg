@@ -4,8 +4,8 @@ const languageButtons = document.querySelectorAll('[data-lang]');
 const whatsappButtons = document.querySelectorAll('[data-whatsapp]');
 const siteLinks = document.querySelectorAll('[data-site-link]');
 const messages = {
-  ru: 'Здравствуйте! Интересует курс «Бухгалтерия 3 в 1». Подскажите стоимость и дату ближайшей группы.',
-  ky: 'Саламатсызбы! «Бухгалтердик эсеп 3 в 1» курсуна кызыгам. Баасын жана жакынкы топтун баштала турган күнүн айтып бериңизчи.'
+  ru: 'Здравствуйте! Интересует курс «Бухгалтерия 3 в 1». Подскажите, как записаться.',
+  ky: 'Саламатсызбы! «Бухгалтердик эсеп 3 в 1» курсуна кызыгам. Кантип жазылсам болот?'
 };
 let visitorId;
 

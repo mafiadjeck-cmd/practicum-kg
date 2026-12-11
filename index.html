@@ -58,7 +58,9 @@
           const currentHead = head
             .replace(/<!-- practicum-site-head -->[\s\S]*?<!-- \/practicum-site-head -->/, '')
             .replace(/<title>[\s\S]*?<\/title>|<meta\b[^>]*\bname="description"[^>]*>/gi, '');
-          return '<head>' + currentHead + metadata + '<script defer src="/analytics.js"><\/script></head>';
+          const enrollment = currentHead.includes('data-enrollment-script') ? '' :
+            '<script defer data-enrollment-script src="/enrollment.js?v=1"><\/script>';
+          return '<head>' + currentHead + metadata + '<script defer src="/analytics.js"><\/script>' + enrollment + '</head>';
         });
         if (!html.includes('href="/privacy.html"')) {
           html = html.replace(/<div class="foot-links">/, '$&<a href="/privacy.html">Конфиденциальность / Купуялык</a>');

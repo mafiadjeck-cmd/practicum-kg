@@ -45,6 +45,7 @@ h2 { font-size: clamp(29px, 4.5vw, 47px); line-height: 1.12; }
 .hero h1 { max-width: 14ch; font-size: clamp(35px, 6.3vw, 69px); line-height: .99; letter-spacing: -.037em; }
 [lang="ky"] .hero h1 { max-width: 18ch; font-size: clamp(32px, 5.2vw, 55px); }
 .hero-summary { max-width: 48ch; margin-top: 18px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+.hero-enrollment { margin-top: 18px; padding: 10px 12px; border-left: 3px solid var(--red); background: #fff; color: var(--ink); font-size: .95rem; font-weight: 650; overflow-wrap: anywhere; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 21px; }
 .button {
   display: inline-flex;
