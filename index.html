@@ -34,6 +34,7 @@
     <section>
       <h2>Бухгалтерские услуги для бизнеса</h2>
       <p>Сопровождение бухгалтерского учёта и консультации по документам, 1С и отчётности. Объём работы можно обсудить со специалистом «Практикума».</p>
+      <p><a href="/uslugi/">Подробнее о бухгалтерских услугах</a></p>
     </section>
     <section>
       <h2>Учебные материалы для бухгалтера</h2>
@@ -83,6 +84,9 @@
         if (!html.includes('data-course-page-link')) {
           html = html.replace(/<li><a class="directory-link" href="#groups">[\s\S]*?<\/li>/,
             link => link + "<li data-course-page-link><a class=\"directory-link\" href=\"/kurs/\"><span class=\"i18n ru\">Расписание и запись на курс</span><span class=\"i18n ky\">Сабак жадыбалы жана курска жазылуу</span></a></li>");
+        }
+        if (!html.includes('data-services-page-link')) {
+          html = html.replace("<li><a class=\"directory-link\" href=\"#accounting-services\"><span class=\"i18n ru\">Подробнее об услугах</span><span class=\"i18n ky\">Кызматтар тууралуу</span></a></li>", "<li><a class=\"directory-link\" data-services-page-link href=\"/uslugi/\"><span class=\"i18n ru\">Подробнее об услугах</span><span class=\"i18n ky\">Кызматтар тууралуу</span></a></li>");
         }
         if (!html.includes('href="/privacy.html"')) {
           html = html.replace(/<div class="foot-links">/, '$&<a href="/privacy.html">Конфиденциальность / Купуялык</a>');
