@@ -40,4 +40,37 @@ function parseVideoUrl(value) {
   };
 }
 
-globalThis.PraktikumVideoUrl = { parseVideoUrl };
+const practicumReel = /^https:\/\/www\.instagram\.com\/(?:p|reel)\/DdsfT9yRftn\/$/;
+const originalVideoTitle = 'Ролик «Практикума»';
+const originalVideoTitleKy = '«Практикумдун» видеосу';
+const socialTitle = 'Наши соцсети';
+const socialTitleKy = 'Биз социалдык тармактарда';
+
+function upgradeSocialVideo(html) {
+  const profile = html.match(/"instagram":"(https:\/\/www\.instagram\.com\/[A-Za-z0-9_.]+\/)"/)?.[1] ||
+    'https://www.instagram.com/practikum_buhgalter.kg/';
+  return html
+    .replace(/<section\b(?=[^>]*\bid="videos")[^>]*>[\s\S]*?<\/section>/, gallery =>
+      gallery.replace(/<article\b[^>]*>[\s\S]*?<\/article>/g, card => {
+        if (!/src="https:\/\/www\.instagram\.com\/(?:p|reel)\/DdsfT9yRftn\/embed\/"/.test(card)) return card;
+        return card
+          .replace('>' + originalVideoTitle + '</span>', '>' + socialTitle + '</span>')
+          .replace('>' + originalVideoTitleKy + '</span>', '>' + socialTitleKy + '</span>')
+          .replace('title="' + originalVideoTitle + '"', 'title="Кому подойдёт курс «Бухгалтер на едином налоге»"')
+          .replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, anchor =>
+            anchor.replace(/href="([^"]+)"/, (href, url) =>
+              practicumReel.test(url) ? 'href="' + profile + '"' : href)
+              .replace('>Открыть в Instagram</span>', '>Профиль в Instagram</span>')
+              .replace('>Instagram’дан ачуу</span>', '>Instagram профили</span>'));
+      }))
+    .replace(/(<script\b[^>]*\bid="site-data"[^>]*>)([\s\S]*?)(<\/script>)/, (script, open, json, close) => {
+      const data = JSON.parse(json);
+      const entry = data.videos?.find(video => practicumReel.test(video.url) && !['lesson', 'esf'].includes(video.placement));
+      if (!entry || (entry.title !== originalVideoTitle && entry.titleKy !== originalVideoTitleKy)) return script;
+      if (entry.title === originalVideoTitle) entry.title = socialTitle;
+      if (entry.titleKy === originalVideoTitleKy) entry.titleKy = socialTitleKy;
+      return open + JSON.stringify(data).replace(/</g, '\\u003c') + close;
+    });
+}
+
+globalThis.PraktikumVideoUrl = { parseVideoUrl, upgradeSocialVideo };

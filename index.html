@@ -49,6 +49,7 @@
     <p><a href="/base.html" data-site-fallback>Открыть все разделы сайта</a></p>
   </main>
   <script src="/site-contacts.js?v=1"></script>
+  <script src="/admin/video-url.js?v=3"></script>
   <script>
     (async function loadSite() {
       const layout = '<meta name="praktikum-content" content="groups-and-lessons-3">';
@@ -71,6 +72,7 @@
           html = (await read(fallback, 5000)).replace(/<html\b/i, '<html data-enrollment-fallback');
         }
         html = PraktikumContacts.upgradeHome(html);
+        html = PraktikumVideoUrl.upgradeSocialVideo(html);
         // Previously published CMS copies can still contain the old headline.
         html = html
           .replace('data-content-key="text-009">Бухучёт, 1С и налоги с нуля за 1,5 месяца</span>', 'data-content-key="text-009">Бухучёт, 1С и налоги с нуля.</span>')
