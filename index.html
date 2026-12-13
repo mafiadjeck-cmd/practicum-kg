@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" lang-mode="ru" data-home-intro>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,19 +13,90 @@
   <meta data-home-metadata property="og:url" content="https://practicum.kg/">
   <meta data-home-metadata property="og:site_name" content="Практикум">
 <script data-home-metadata type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://practicum.kg/#website","url":"https://practicum.kg/","name":"Практикум","alternateName":"Практикум Бишкек","publisher":{"@id":"https://practicum.kg/#organization"}},{"@type":"EducationalOrganization","@id":"https://practicum.kg/#organization","name":"Практикум","legalName":"ОсОО «Практикум»","url":"https://practicum.kg/","telephone":"+996220975266","contactPoint":[{"@type":"ContactPoint","telephone":"+996220975266","contactType":"course enrollment"},{"@type":"ContactPoint","telephone":"+996550632221","contactType":"accounting services"}],"address":{"@type":"PostalAddress","streetAddress":"ул. Токтогула, 208/1","addressLocality":"Бишкек","addressCountry":"KG"},"sameAs":["https://www.instagram.com/practikum_buhgalter.kg/","https://2gis.kg/bishkek/firm/70000001089574839"],"logo":"https://practicum.kg/kurs/logo.jpg"}]}</script>
-  <style>
-    body{margin:0;background:#f2f5f7;color:#041f32;font:17px/1.5 system-ui,sans-serif}
-    main{max-width:45rem;padding:3rem 1.5rem;margin:auto}
-    a{color:#b91f28}
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://practicum.kg/home.css?v=1">
+<link rel="preconnect" href="https://praktikum-cms-api.onrender.com" crossorigin>
+<style data-home-metadata>.hero-copy { animation: none; }</style>
 </head>
 <body>
-  <main>
-    <h1>Бухгалтерские курсы и услуги в Бишкеке</h1>
-    <p>Учебный центр «Практикум» в Бишкеке проводит очные и онлайн-курсы по бухгалтерскому учёту, 1С и налогам и помогает предпринимателям с ведением учёта.</p>
-    <nav aria-label="Разделы сайта">
-      <a href="/kurs/">Курс бухгалтерии с нуля</a> · <a href="/uslugi/">Бухгалтерский аутсорсинг</a> · <a href="/materials.html">Учебные материалы</a> · <a href="#contacts">Контакты</a>
+<div class="contact-bar" id="top">
+  <div class="container contact-bar-inner">
+    <a href="tel:+996220975266"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4c0 2-1 3-3 3C10 21 3 14 3 6c0-2 1-3 3-3Z"/></svg>+996 220 975 266</a>
+    <a class="top-address" href="https://2gis.kg/bishkek/firm/70000001089574839" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="i18n ru">Бишкек, ул. Токтогула, 208/1</span><span class="i18n ky">Бишкек, Токтогул көчөсү, 208/1</span></a>
+    <div class="top-social">
+      <a href="https://wa.me/996220975266" data-contact-purpose="general" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="top-instagram" href="https://www.instagram.com/practikum_buhgalter.kg/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</div>
+<header id="siteHeader">
+  <div class="headbar">
+    <a href="#top" class="brand">
+      <span class="brand-mark-wrap"><img src="/kurs/logo.jpg" alt="" class="brand-mark"></span>
+      <span class="brand-word">Практикум</span>
+    </a>
+    <nav class="mainnav" aria-label="Разделы сайта / Сайттын бөлүмдөрү">
+      <ul class="nav-list" id="mainMenu">
+        <li><a href="#groups"><span class="i18n ru">Обучение</span><span class="i18n ky">Окуу</span></a></li>
+        <li><a href="#services"><span class="i18n ru">Услуги</span><span class="i18n ky">Кызматтар</span></a></li>
+        <li><a href="#teachers"><span class="i18n ru">Преподаватели</span><span class="i18n ky">Мугалимдер</span></a></li>
+
+        <li><a href="#videos"><span class="i18n ru">Видео</span><span class="i18n ky">Видеолор</span></a></li>
+        <li><a href="#reviews"><span class="i18n ru">Отзывы</span><span class="i18n ky">Пикирлер</span></a></li>
+        <li><a href="#practice"><span class="i18n ru">Практика</span><span class="i18n ky">Практика</span></a></li>
+        <li><a href="#library"><span class="i18n ru">Материалы</span><span class="i18n ky">Материалдар</span></a></li>
+        <li><a href="#contact"><span class="i18n ru">Контакты</span><span class="i18n ky">Байланыш</span></a></li>
+      </ul>
+      <div class="head-actions">
+        <div class="lang-switch" role="group" aria-label="Язык / Тил">
+          <button type="button" class="lang-btn is-active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="ky">KG</button>
+        </div>
+        <a class="btn btn-primary btn-small" href="https://wa.me/996220975266" target="_blank" rel="noopener">
+          <span class="i18n ru" data-content-key="text-005">Записаться</span><span class="i18n ky" data-content-key="text-006">Жазылуу</span>
+        </a>
+        <button class="burger" id="burgerBtn" aria-controls="mainMenu" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="i18n ru" data-content-key="text-007">Учебный центр в Бишкеке</span><span class="i18n ky" data-content-key="text-008">Бишкектеги окуу борбору</span></p>
+        <h1 id="page-title">
+          <span class="i18n ru" data-content-key="text-009">Бухучёт, 1С и налоги с нуля.</span>
+          <span class="i18n ky" data-content-key="text-010">Бухгалтердик эсеп, 1С жана салыктар — нөлдөн баштап.</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="i18n ru" data-content-key="text-011">Освойте бухгалтерский учёт на практических занятиях: от первых операций в 1С до закрытия месяца.</span>
+          <span class="i18n ky" data-content-key="text-012">Бухгалтердик эсепти практикалык сабактарда үйрөнүңүз: 1Сдеги алгачкы операциялардан айды жабууга чейин.</span>
+        </p>
+        <p class="hero-meta"><span class="i18n ru" data-content-key="text-013">Очно · Утренние, дневные и вечерние группы</span><span class="i18n ky" data-content-key="text-014">Офлайн · Эртең мененки, күндүзгү жана кечки топтор</span></p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#groups"><span class="i18n ru">Ближайшие группы</span><span class="i18n ky">Жакынкы топтор</span></a>
+          <a class="btn btn-ghost" href="#accounting-services"><span class="i18n ru" data-content-key="text-243">Бухгалтерские услуги</span><span class="i18n ky" data-content-key="text-244">Бухгалтердик кызматтар</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-portrait">
+          <img src="/kurs/baktygul.jpg" alt="" fetchpriority="high" width="372" height="502">
+        </div>
+        <figcaption>
+          <strong>Омурзакова Бактыгуль Урманбетовна</strong>
+          <span class="i18n ru">Основатель центра «Практикум», главный эксперт</span><span class="i18n ky">«Практикум» борборунун негиздөөчүсү, башкы эксперти</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+<div class="container home-overview">
     <section>
       <h2>Курс «Бухгалтер на едином налоге 3 в 1»</h2>
       <p>На очных занятиях разбираем проводки, первичные документы, отчётность и налоги Кыргызстана. Практикуемся в 1С:Предприятии 8.3 на примерах покупок, продаж, склада и расчёта зарплаты.</p>
@@ -40,14 +111,16 @@
       <h2>Учебные материалы для бухгалтера</h2>
       <p>Практические разборы по ЭСФ 2.0 и учёту импорта в Кыргызстане, памятка для сверки и шаблон реестра документов. <a href="/materials.html">Открыть материалы</a></p>
     </section>
-    <section id="contacts">
+    <section id="contact">
       <h2>Как связаться с «Практикумом»</h2>
       <p><a href="https://2gis.kg/bishkek/firm/70000001089574839">Бишкек, ул. Токтогула, 208/1</a></p>
       <p>Курсы · <a href="tel:+996220975266">+996 220 975 266</a> · <a href="https://wa.me/996220975266">WhatsApp</a></p>
       <p>Аутсорсинг · <a href="tel:+996550632221">+996 550 632 221</a> · <a href="https://wa.me/996550632221">WhatsApp</a></p>
     </section>
     <p><a href="/base.html" data-site-fallback>Открыть все разделы сайта</a></p>
-  </main>
+</div>
+</main>
+<script src="https://practicum.kg/home-navigation.js?v=1"></script>
   <script src="/site-contacts.js?v=1"></script>
   <script src="/admin/video-url.js?v=3"></script>
   <script>
@@ -114,13 +187,27 @@
         if (!html.includes('href="/privacy.html"')) {
           html = html.replace(/<div class="foot-links">/, '$&<a href="/privacy.html">Конфиденциальность / Купуялык</a>');
         }
+        const previousScroll = window.scrollY;
+        const menuWasOpen = document.getElementById('burgerBtn')?.getAttribute('aria-expanded') === 'true';
         document.open();
         document.write(html);
         document.close();
-        if (location.hash) requestAnimationFrame(() => {
-          try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); }
-          catch {}
-        });
+        function restoreView() {
+          if (location.hash) {
+            try {
+              const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+              if (target) target.scrollIntoView();
+            } catch {}
+          } else if (previousScroll > 0) {
+            window.scrollTo({ top: previousScroll, behavior: 'instant' });
+          }
+          if (menuWasOpen) document.getElementById('burgerBtn')?.click();
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', restoreView, { once: true });
+        } else {
+          requestAnimationFrame(restoreView);
+        }
       } catch {
         // Keep the initial page available if the detailed layout cannot load.
       }
