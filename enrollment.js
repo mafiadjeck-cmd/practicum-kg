@@ -18,7 +18,8 @@
     return;
   }
 
-  const group = PraktikumGroups.upcoming(groups).find(item => item.program === 'basics' && item.format === 'onsite');
+  const { program = 'basics', format = 'onsite' } = panel.dataset;
+  const group = PraktikumGroups.upcoming(groups).find(item => item.program === program && item.format === format);
   if (!group) return;
 
   for (const lang of ['ru', 'ky']) {

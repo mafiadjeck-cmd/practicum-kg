@@ -29,7 +29,7 @@
     <section>
       <h2>Курс «Бухгалтер на едином налоге 3 в 1»</h2>
       <p>На очных занятиях разбираем проводки, первичные документы, отчётность и налоги Кыргызстана. Практикуемся в 1С:Предприятии 8.3 на примерах покупок, продаж, склада и расчёта зарплаты.</p>
-      <p><a href="/kurs/#formats">Сравнить очный и онлайн-форматы</a> · <a href="/kurs/">Посмотреть программу и расписание</a></p>
+      <p><a href="/kurs/">Очные курсы бухучёта и 1С в Бишкеке</a> · <a href="/kurs/online/">Онлайн-курс по единому налогу</a></p>
     </section>
     <section>
       <h2>Бухгалтерский аутсорсинг для бизнеса</h2>
@@ -103,6 +103,10 @@
         if (!html.includes('data-course-page-link')) {
           html = html.replace(/<li><a class="directory-link" href="#groups">[\s\S]*?<\/li>/,
             link => link + "<li data-course-page-link><a class=\"directory-link\" href=\"/kurs/\"><span class=\"i18n ru\">Расписание и запись на курс</span><span class=\"i18n ky\">Сабак жадыбалы жана курска жазылуу</span></a></li>");
+        }
+        if (!html.includes('data-online-course-link')) {
+          html = html.replace(/<li\b[^>]*\bdata-course-page-link\b[^>]*>[\s\S]*?<\/li>/,
+            link => link + '<li data-online-course-link><a class="directory-link" href="/kurs/online/"><span class="i18n ru">Онлайн-курс по единому налогу</span><span class="i18n ky">Бирдиктүү салык боюнча онлайн курс</span></a></li>');
         }
         if (!html.includes('data-services-page-link')) {
           html = html.replace("<li><a class=\"directory-link\" href=\"#accounting-services\"><span class=\"i18n ru\">Подробнее об услугах</span><span class=\"i18n ky\">Кызматтар тууралуу</span></a></li>", "<li><a class=\"directory-link\" data-services-page-link href=\"/uslugi/\"><span class=\"i18n ru\">Подробнее об услугах</span><span class=\"i18n ky\">Кызматтар тууралуу</span></a></li>");

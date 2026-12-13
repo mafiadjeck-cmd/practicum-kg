@@ -3,7 +3,10 @@ const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content',
 const languageButtons = document.querySelectorAll('[data-lang]');
 const whatsappButtons = document.querySelectorAll('[data-whatsapp]');
 const siteLinks = document.querySelectorAll('[data-site-link]');
-const messages = {
+const messages = document.documentElement.dataset.courseFormat === 'online' ? {
+  ru: 'Здравствуйте! Интересует онлайн-курс «Бухгалтер на едином налоге 3 в 1». Подскажите дату начала и стоимость.',
+  ky: 'Саламатсызбы! «Бирдиктүү салык боюнча бухгалтер 3 в 1» онлайн курсуна кызыгам. Баштала турган күнүн жана баасын айтып бересизби?'
+} : {
   ru: 'Здравствуйте! Интересует курс «Бухгалтерия 3 в 1». Подскажите, как записаться.',
   ky: 'Саламатсызбы! «Бухгалтердик эсеп 3 в 1» курсуна кызыгам. Кантип жазылсам болот?'
 };
