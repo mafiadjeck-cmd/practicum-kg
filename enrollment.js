@@ -2,13 +2,16 @@
   const panel = document.querySelector('[data-enrollment], .price-note');
   if (!panel || !window.PraktikumGroups) return;
 
+  const { program = 'basics', format = 'onsite' } = panel.dataset;
   const siteData = document.getElementById('site-data');
   let groups;
   try {
     if (siteData && !document.documentElement.hasAttribute('data-enrollment-fallback')) {
       groups = JSON.parse(siteData.textContent).groups;
     } else {
-      const response = await fetch('https://praktikum-cms-api.onrender.com/enrollment', {
+      const url = new URL('https://praktikum-cms-api.onrender.com/enrollment');
+      if (format === 'online') url.searchParams.set('format', format);
+      const response = await fetch(url, {
         cache: 'no-store', signal: AbortSignal.timeout(60000),
       });
       if (!response.ok) return;
@@ -18,7 +21,6 @@
     return;
   }
 
-  const { program = 'basics', format = 'onsite' } = panel.dataset;
   const group = PraktikumGroups.upcoming(groups).find(item => item.program === program && item.format === format);
   if (!group) return;
 

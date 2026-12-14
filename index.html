@@ -17,7 +17,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://practicum.kg/home.css?v=1">
-<link rel="preconnect" href="https://praktikum-cms-api.onrender.com" crossorigin>
+<script>
+  async function readHomepage(url, timeout, cache) {
+    const response = await fetch(url, { cache, signal: AbortSignal.timeout(timeout) });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const html = await response.text();
+    if (!html.includes('<meta name="praktikum-content" content="groups-and-lessons-3">')) {
+      throw new Error('Unexpected site layout');
+    }
+    return html;
+  }
+  const publishedHomepage = readHomepage('https://praktikum-cms-api.onrender.com/site?delivery=public-v1', 2200, 'default')
+    .catch(() => null);
+</script>
 <style data-home-metadata>.hero-copy { animation: none; }</style>
 </head>
 <body>
@@ -125,24 +137,14 @@
   <script src="/admin/video-url.js?v=3"></script>
   <script>
     (async function loadSite() {
-      const layout = '<meta name="praktikum-content" content="groups-and-lessons-3">';
       const fallback = new URL('base.html', location.href);
       const directLink = document.querySelector('[data-site-fallback]');
       const metadata = Array.from(document.querySelectorAll('[data-home-metadata]'), tag => tag.outerHTML).join('\n');
       directLink.href = fallback.href + location.search + location.hash;
-      async function read(url, timeout) {
-        const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(timeout) });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        const html = await response.text();
-        if (!html.includes(layout)) throw new Error('Unexpected site layout');
-        return html;
-      }
       try {
-        let html;
-        try {
-          html = await read('https://praktikum-cms-api.onrender.com/site', 2200);
-        } catch {
-          html = (await read(fallback, 5000)).replace(/<html\b/i, '<html data-enrollment-fallback');
+        let html = await publishedHomepage;
+        if (!html) {
+          html = (await readHomepage(fallback, 5000, 'no-cache')).replace(/<html\b/i, '<html data-enrollment-fallback');
         }
         html = PraktikumContacts.upgradeHome(html);
         html = PraktikumVideoUrl.upgradeSocialVideo(html);
