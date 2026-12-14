@@ -782,3 +782,37 @@ html[lang-mode="ky"] .hero h1{max-width:26ch;font-size:clamp(32px,3.7vw,55px)}
 .home-overview section + section { margin-top: 28px; }
 .home-overview section h2 { margin-bottom: 8px; }
 .home-overview a { color: var(--brick); text-underline-offset: 3px; }
+
+@media (max-width: 310px) {
+  body { overflow-wrap: anywhere; }
+  .headbar { padding-inline: 8px; gap: 6px; }
+  .brand-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nav-list { padding-inline: 10px; }
+  .nav-list a, .services-board .service-row .btn { white-space: normal; }
+  .top-social, .side-row, .stat-row { flex-wrap: wrap; }
+  .services-board .service-featured { padding: 12px; }
+  .services-board .service-row .btn { max-width: 100%; }
+}
+@media (max-width: 190px) {
+  html { scroll-padding-top: 108px; }
+  .headbar { flex-direction: column; padding: 6px 3px; }
+  .head-actions { gap: 4px; }
+  .lang-btn { padding-inline: 5px; }
+  .brand-word {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 14px;
+  }
+  .brand-mark-wrap { width: 26px; height: 26px; }
+  .brand { gap: 4px; }
+  .container { padding-inline: 7px; }
+  .course-schedule .side-row dd.mono { white-space: normal; }
+}

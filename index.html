@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://practicum.kg/home.css?v=1">
+<link rel="stylesheet" href="https://practicum.kg/home.css?v=2" id="home-styles">
 <script>
   async function readHomepage(url, timeout, cache) {
     const response = await fetch(url, { cache, signal: AbortSignal.timeout(timeout) });
@@ -139,6 +139,7 @@
     (async function loadSite() {
       const fallback = new URL('base.html', location.href);
       const directLink = document.querySelector('[data-site-fallback]');
+      const homeStyles = document.getElementById('home-styles');
       const metadata = Array.from(document.querySelectorAll('[data-home-metadata]'), tag => tag.outerHTML).join('\n');
       directLink.href = fallback.href + location.search + location.hash;
       try {
@@ -172,11 +173,18 @@
             '$&if(program===groupContent.programs.basics || program===groupContent.programs.singleTax){$1  addDetail(wording(\'Длительность\',\'Узактыгы\'),t(program.duration));$1}$1');
         // Refresh search metadata even when the CMS returns an older publication.
         html = html.replace(/<head>([\s\S]*?)<\/head>/i, (_, head) => {
-          const currentHead = head
+          let currentHead = head
+            .replace('practicum.kg/home.css?v=1', 'practicum.kg/home.css?v=2')
             .replace(/<!-- practicum-site-head -->[\s\S]*?<!-- \/practicum-site-head -->/, '')
             .replace(/<title>[\s\S]*?<\/title>|<meta\b[^>]*\bname="description"[^>]*>/gi, '')
             .replace(/<link\b[^>]*\srel=["']canonical["'][^>]*>/gi, '')
             .replace(/<script\b[^>]*\sdata-enrollment-script\b[^>]*>\s*<\/script>/gi, '');
+          // Older CMS snapshots embed the desktop and phone styles inline.
+          if (!currentHead.includes(homeStyles.href)) {
+            const narrowStyles = homeStyles.cloneNode();
+            narrowStyles.media = '(max-width: 310px)';
+            currentHead += narrowStyles.outerHTML;
+          }
           const enrollment = '<script defer data-enrollment-script src="/enrollment.js?v=2"><\/script>';
           return '<head>' + currentHead + metadata + '<script defer src="/analytics.js"><\/script>' + enrollment + '</head>';
         });
