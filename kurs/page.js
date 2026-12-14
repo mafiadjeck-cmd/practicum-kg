@@ -27,7 +27,8 @@ function setLanguage(language) {
     for (const key of campaignKeys) {
       if (currentUrl.searchParams.has(key)) url.searchParams.set(key, currentUrl.searchParams.get(key));
     }
-    url.searchParams.set('lang', language);
+    if (language === 'ky' || url.pathname === '/') url.searchParams.set('lang', language);
+    else url.searchParams.delete('lang');
     link.href = url.href;
   }
 }
@@ -68,7 +69,8 @@ for (const button of languageButtons) {
   button.addEventListener('click', () => {
     const language = button.dataset.lang;
     setLanguage(language);
-    currentUrl.searchParams.set('lang', language);
+    if (language === 'ky') currentUrl.searchParams.set('lang', language);
+    else currentUrl.searchParams.delete('lang');
     currentUrl.hash = location.hash;
     history.replaceState(null, '', currentUrl);
     track(language === 'ky' ? 'lang_kg' : 'lang_ru');
