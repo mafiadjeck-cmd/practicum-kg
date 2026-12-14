@@ -1,0 +1,54 @@
+const fs=require('fs'), load=require('cheerio').load, assert=require('node:assert/strict'),vm=require('node:vm');
+const {parseAmount,calculate,deadlines}=require('../calculations.js');
+const path=require('node:path');
+process.chdir(path.join(__dirname,'..'));
+function text(file){return fs.readFileSync(file,'utf8')}
+const site='https://practicum.kg';
+const urls=[...text('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+function file(url){return url.slice(1)+(url.endsWith('/')?'index.html':'')}
+const pages=new Map(urls.map(u=>[u,load(text(file(u)))]));
+const titles=new Set(),errors=[],graph=new Map();
+function check(value,msg){if(!value)errors.push(msg)}
+for(const [url,$] of pages){
+  const lang=url.startsWith('/ky/')?'ky':'ru',base=lang==='ky'?url.slice(3):url;
+  graph.set(url,new Set());
+  for(const selector of ['title','h1','link[rel="canonical"]','meta[name=description]','script[src="/analytics.js"]']) check($(selector).length===1,url+' '+selector);
+  check($('html').attr('lang')===lang,url+' lang');
+  check(!titles.has($('title').text()),url+' duplicate title');titles.add($('title').text());
+  check(!$('meta[name="robots"]').length,url+' robots');
+  check($('link[rel="canonical"]').attr('href')===site+url,url+' canonical');
+  for(const code of ['ru','ky']) {
+    const expected=(code==='ky'?'/ky':'')+base;
+    check($('link[hreflang='+code+']').attr('href')===site+expected&&pages.has(expected),url+' '+code);
+    check($('a[data-locale='+code+']').attr('href')===expected,url+' toggle '+code);
+  }
+  $('script:not([src])').each((i,el)=>{
+    try{if($(el).attr('type')?.includes('json'))JSON.parse($(el).text());else new vm.Script($(el).text())}
+    catch(e){errors.push(url+' '+i+' '+e.message)}
+  });
+  $('a[href], [src],link[rel=stylesheet]').each((i,el)=>{
+    const a=$(el),to=new URL(a.attr('href')||a.attr('src'),site+url);
+    if(to.origin!==site)return;
+    if(pages.has(to.pathname)&&el.tagName==='a')graph.get(url).add(to.pathname);
+    check(fs.existsSync(file(to.pathname)),url+' missing '+to.pathname);
+    if(to.hash&&pages.has(to.pathname)) check(pages.get(to.pathname)('[id="'+to.hash.slice(1)+'"]').length,url+' fragment '+to.pathname+to.hash);
+    if(to.pathname.endsWith('.js'))new vm.Script(text(file(to.pathname)));
+  });
+}
+const reached=new Set(['/']);
+for(const u of reached)for(const v of graph.get(u))reached.add(v);
+check(reached.size===pages.size,'not reachable '+urls.filter(u=>!reached.has(u)));
+assert.deepEqual(calculate('nds',{amount:1120000,mode:'gross'}),[1000000,120000,1120000]);
+assert.deepEqual(calculate('nds',{amount:1000000,mode:'net'}),[1000000,120000,1120000]);
+assert.deepEqual(calculate('zarplata',{amount:5000000,personal:true}),[500000,4435000,443500,4056500]);
+assert.equal(calculate('zarplata',{amount:5000000,personal:false})[3],4050000);
+assert.equal(calculate('zarplata',{amount:100,personal:true})[3],90);
+assert.deepEqual(calculate('edinyy-nalog',{cash:1000000,bank:3000000,cashRate:600,bankRate:400}),[60000,120000,180000]);
+assert.throws(()=>calculate('edinyy-nalog',{cashRate:10001,bankRate:100}));
+assert.equal(parseAmount('15,58'),1558);
+for(const bad of ['','-1','Infinity','1.0001','-2','1e9'])assert.throws(()=>parseAmount(bad));
+assert.equal(deadlines('2027-01',true).length,3);
+assert.equal(deadlines('2026-12',true).length,2);
+assert.equal(deadlines('2026-12',false)[0][2],true);
+console.log(pages.size,'pages',reached.size,'reachable. Issues:',errors.length,errors.slice(0,20));
+if(errors.length)process.exitCode=1;

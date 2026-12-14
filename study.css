@@ -1,0 +1,51 @@
+/* The directory and exercises share the course typography. */
+.language a,.lang-toggle a[data-locale],.lang-btn[data-locale] {display:grid;place-items:center;min-width:42px;min-height:42px;text-decoration:none;font:700 13px system-ui}
+.language a[aria-current="page"] {background:#102638;color:white}
+.guide {--measure:1060px}
+.guide main {padding-block:clamp(28px,5vw,68px);overflow-wrap:anywhere}
+.guide h1{font-size:clamp(33px,4.6vw,56px);line-height:1.07;max-width:27ch;letter-spacing:-.022em}
+.guide h2,.study-more h2{font-size:clamp(25px,3.3vw,34px);margin:1.4em 0 .55em}
+.guide p {margin:.8em 0;color:#364e5e}
+.guide .intro{font-size:clamp(18px,2vw,21px);max-width:66ch;margin:1em 0 1.7em}
+.guide .path{display:flex;gap:10px;flex-wrap:wrap;color:#9d1a28;font-size:15px;font-weight:650;margin-bottom:24px}
+.reading {display:grid;grid-template-columns:minmax(0,1fr) minmax(242px,29%);gap:clamp(22px,5vw,76px);align-items:start;border-top:1px solid #ccd7de;padding-top:28px}
+.reading article>:first-child{margin-top:0}
+.guide aside,.guide form,.guide .example{background:#f3f6f8;border-top:3px solid #af1c2e;padding:clamp(15px,3vw,26px);margin-bottom:24px}
+.guide aside h2{margin-top:0;font-size:25px}
+.guide a:not(.button){text-underline-offset:4px}
+.guide article a,.study-more a,.directory-items a,.guide aside a:not(.button){color:#931529;font-weight:650}
+.guide .button,.guide button{display:inline-flex;justify-content:center;padding:12px 17px;line-height:1.4;min-height:46px;font-size:16px;font-weight:650;cursor:pointer;border-radius:4px;border:1px solid #a91427;text-align:center}
+.guide .button{background:#ac1629;color:white;text-decoration:none}
+.guide .button:hover{background:#831520}
+.guide button[type=reset]{color:#991624;background:white}
+.guide .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));gap:16px;align-items:end;margin-bottom:20px}
+.guide label,.guide legend{font-weight:600;font-size:16px}
+.guide label{display:block;min-width:0;padding:6px 0}
+.guide select,.guide input:not([type=checkbox],[type=radio]){display:block;max-width:100%;width:100%;margin-top:6px;font:inherit;color:#102638;border:1px solid #708697;background:#fff;border-radius:3px;padding:10px;min-height:48px}
+.guide select,.guide label:has([type=checkbox]),.guide label:has(select){grid-column:1/-1}
+.guide input:is([type=checkbox],[type=radio]){accent-color:#a51429;width:19px;height:19px;vertical-align:middle}
+.guide fieldset{padding:8px 0 16px;border:none;margin:0 0 10px;min-width:0}
+.guide fieldset label{display:inline-block;margin-right:12px;cursor:pointer;min-height:44px}
+.guide #output {margin:20px 0 0;font-weight:650;font-variant-numeric:tabular-nums}
+.guide #output>div{display:flex;justify-content:space-between;gap:5px 20px;flex-wrap:wrap;border-top:1px solid #cad5de;padding:11px 0}
+.guide dd{margin:0}
+.guide #output>div:last-child{color:#175641}
+.guide .sources{font-size:15px}
+.guide ol{padding-left:24px}.guide li{padding:6px 0}.guide li::marker{font-weight:750;color:#a21429}
+.guide details,.study-more details{border-top:1px solid #dae1e6;padding:14px 0}
+.guide summary,.study-more summary{cursor:pointer;font-weight:650}
+.study-more{padding-block:0 35px;overflow-wrap:anywhere}
+.study-more p{margin-top:10px}
+.topic-list{display:flex;flex-wrap:wrap;gap:14px 24px;padding-block:14px}
+.directory-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:45px}
+.directory-items a{padding:18px 0;border-top:1px solid #c3d2da;display:block;font-size:18px;text-decoration:none}
+.directory-items a:hover{text-decoration:underline}
+.directory-items small{display:block;color:#415568;font-weight:400;font-size:16px;margin-top:6px}
+.guide footer{background:#102638;color:#fff;padding:26px 0}
+.guide footer a{color:#fff}
+.guide [hidden]{display:none}
+@media(max-width:730px){.reading,.directory-items{grid-template-columns:100%}.guide .nav-phone{display:none}.guide .brand{font-size:20px}.guide .header-content{gap:4px}.guide select{font-size:16px}}
+@media(max-width:330px){.language a{min-width:34px}.guide .brand img{width:28px;height:28px}.guide .brand{font-size:17px}}
+.languages a[aria-current=page]{background:#102638;color:#fff}
+.lang-btn[data-locale]{padding:5px 7px}
+@media(max-width:360px){.lang-btn[data-locale]{min-width:29px;min-height:36px;padding:4px}}

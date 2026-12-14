@@ -1,39 +1,38 @@
-(async function showCourseEnrollment() {
-  const panel = document.querySelector('[data-enrollment], .price-note');
-  if (!panel || !window.PraktikumGroups) return;
-
-  const { program = 'basics', format = 'onsite' } = panel.dataset;
-  const siteData = document.getElementById('site-data');
-  let groups;
-  try {
-    if (siteData && !document.documentElement.hasAttribute('data-enrollment-fallback')) {
-      groups = JSON.parse(siteData.textContent).groups;
-    } else {
-      const url = new URL('https://praktikum-cms-api.onrender.com/enrollment');
-      if (format === 'online') url.searchParams.set('format', format);
-      const response = await fetch(url, {
-        cache: 'no-store', signal: AbortSignal.timeout(60000),
-      });
-      if (!response.ok) return;
-      ({ groups } = await response.json());
-    }
-  } catch {
-    return;
+(() => {
+  const panels = document.querySelectorAll('[data-enrollment], .price-note');
+  if (!panels.length || !window.PraktikumGroups) return;
+  const requests = new Map();
+  const site = document.getElementById('site-data');
+  async function fill(panel) {
+    const { program = 'basics', format = 'onsite' } = panel.dataset;
+    try {
+      let groups;
+      if(site) groups=JSON.parse(site.textContent).groups;
+      else {
+        if(!requests.has(format)) {
+          const url = new URL('https://praktikum-cms-api.onrender.com/enrollment');
+          if(format==='online') url.searchParams.set('format',format);
+          requests.set(format, fetch(url,{cache:'no-store',signal:AbortSignal.timeout(45000)})
+            .then(r=>r.ok?r.json():{}).then(payload=>payload.groups));
+        }
+        groups=await requests.get(format);
+      }
+      if(!Array.isArray(groups)) return;
+      const group=PraktikumGroups.upcoming(groups).find(item=>item.program===program && item.format===format);
+      if(!group) return;
+      for(const lang of ['ru','ky']){
+        const target=panel.querySelector('.'+lang);
+        if(!target) continue;
+        const date=new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'UTC'}).format(new Date(group.start+'T00:00:00Z'));
+        const cost=new Intl.NumberFormat(lang).format(Number(group.price))+' сом';
+        target.textContent=(lang==='ru'?['Старт: '+date,'Занятия: '+group.scheduleRu,'Стоимость: '+cost]:
+          ['Башталышы: '+date,'Сабактар: '+group.scheduleKy,'Баасы: '+cost]).join('\n');
+        target.style.cssText='white-space:pre-line;overflow-wrap:anywhere';
+      }
+      panel.hidden=false;
+    } catch { /* Keep the contact option available offline. */ }
   }
-
-  const group = PraktikumGroups.upcoming(groups).find(item => item.program === program && item.format === format);
-  if (!group) return;
-
-  for (const lang of ['ru', 'ky']) {
-    const summary = panel.querySelector('.' + lang);
-    if (!summary) continue;
-    const start = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(group.start + 'T00:00:00Z'));
-    const price = new Intl.NumberFormat(lang).format(Number(group.price)) + ' сом';
-    summary.textContent = lang === 'ky'
-      ? ['Башталышы: ' + start, 'Сабактар: ' + group.scheduleKy, 'Баасы: ' + price].join('\n')
-      : ['Старт: ' + start, 'Занятия: ' + group.scheduleRu, 'Стоимость: ' + price].join('\n');
-    summary.style.whiteSpace = 'pre-line';
-    summary.style.overflowWrap = 'anywhere';
-  }
-  panel.hidden = false;
+  const refresh=()=>panels.forEach(fill);
+  document.addEventListener('content-ready',refresh);
+  refresh();
 })();

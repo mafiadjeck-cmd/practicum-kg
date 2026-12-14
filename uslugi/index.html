@@ -1,18 +1,12 @@
-<!doctype html>
-<html lang="ru">
-<head>
+<!DOCTYPE html><html lang="ru"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102638">
   <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48 96x96">
   <title>Бухгалтерский аутсорсинг и услуги в Бишкеке · Практикум</title>
   <meta name="description" content="Бухгалтерское сопровождение ИП и ОсОО в Бишкеке. Обсудите ведение учёта, первичные документы, отчётность и работу в 1С с бухгалтером «Практикума».">
-  <link rel="canonical" href="https://practicum.kg/uslugi/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://practicum.kg/uslugi/">
   <meta property="og:site_name" content="Практикум">
-  <meta property="og:title" content="Бухгалтерский аутсорсинг в Бишкеке · Практикум">
-  <meta property="og:description" content="Обсудите задачу по учёту, документам, отчётности и 1С с бухгалтером «Практикума».">
   <link rel="stylesheet" href="/kurs/style.css?v=2">
   <style>
     .hero h1, [lang="ky"] .hero h1 { max-width: 23ch; line-height: 1.06; }
@@ -32,17 +26,19 @@
       "provider": {"@type": "EducationalOrganization", "@id": "https://practicum.kg/#organization", "name": "Практикум", "url": "https://practicum.kg/"}
     }
   </script>
-  <script src="/analytics.js" defer></script>
-</head>
+  <script src="/analytics.js" defer=""></script>
+      <link rel="canonical" href="https://practicum.kg/uslugi/"><link rel="alternate" hreflang="ru" href="https://practicum.kg/uslugi/"><link rel="alternate" hreflang="ky" href="https://practicum.kg/ky/uslugi/"><link rel="alternate" hreflang="x-default" href="https://practicum.kg/uslugi/">
+      <meta property="og:url" content="https://practicum.kg/uslugi/"><meta property="og:title" content="Бухгалтерский аутсорсинг и услуги в Бишкеке · Практикум"><meta property="og:description" content="Бухгалтерское сопровождение ИП и ОсОО в Бишкеке. Обсудите ведение учёта, первичные документы, отчётность и работу в 1С с бухгалтером «Практикума».">
+      <link data-generated="" rel="stylesheet" href="/study.css?v=1"><script data-generated="" defer="" src="/locale.js?v=1"></script></head>
 <body>
   <header class="topbar">
     <div class="wrap header-content">
-      <a class="brand" href="/"><img src="/kurs/logo.jpg" width="38" height="38" alt=""><span>Практикум</span></a>
+      <a class="brand" href="/"><img src="/kurs/logo.webp" width="38" height="38" alt=""><span>Практикум</span></a>
       <div class="header-actions">
         <a class="nav-phone" href="tel:+996550632221">+996 550 632 221</a>
-        <div class="language" role="group" aria-label="Язык / Тил" hidden>
-          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-          <button type="button" data-lang="ky" aria-pressed="false">KG</button>
+        <div class="language" role="group" aria-label="Язык / Тил">
+          <a class="" data-locale="ru" hreflang="ru" lang="ru" href="/uslugi/" aria-current="page">RU</a>
+          <a class="" data-locale="ky" hreflang="ky" lang="ky" href="/ky/uslugi/">KG</a>
         </div>
       </div>
     </div>
@@ -81,7 +77,7 @@
         </div>
       </div>
     </section>
-    <section class="apply" aria-labelledby="contact-title">
+    <section data-generated="" class="wrap study-more"><h2>Частые вопросы</h2><details><summary>Как подготовиться к сверке?</summary><p>Выберите период, выгрузите выписку и составьте список продаж. Например, при расхождении по QR отметьте дату продажи и день зачисления в банке.</p></details><details><summary>От чего зависит стоимость?</summary><p>Для оценки укажите количество операций и сотрудников, используемую программу и периоды, где остались непроверенные документы.</p></details><h2>Полезные материалы</h2><div class="topic-list"><a href="/uslugi/ip-osoo/">Бухгалтер для ИП и ОсОО в Бишкеке</a><a href="/instrumenty/dokumenty/">Образцы документов для бухгалтера</a><a href="/instrumenty/kalendar/">Налоговый календарь Кыргызстана</a><a href="/instrumenty/">Инструменты бухгалтера</a></div></section><section class="apply" aria-labelledby="contact-title">
       <div class="wrap apply-inner">
         <div>
           <h2 id="contact-title"><span class="ru">Как узнать стоимость сопровождения</span><span class="ky">Коштоонун баасын кантип билсе болот</span></h2>
@@ -99,17 +95,4 @@
       <a href="/privacy.html"><span class="ru">Конфиденциальность</span><span class="ky">Купуялык</span></a>
     </div>
   </footer>
-  <script>
-    const languageControl = document.querySelector('.language');
-    const languageButtons = languageControl.querySelectorAll('[data-lang]');
-    languageControl.hidden = false;
-    function showLanguage(language) {
-      document.documentElement.lang = language;
-      languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
-    }
-    const requestedLanguage = new URLSearchParams(location.search).get('lang');
-    showLanguage(requestedLanguage === 'ky' ? 'ky' : 'ru');
-    languageButtons.forEach(button => button.addEventListener('click', () => showLanguage(button.dataset.lang)));
-  </script>
-</body>
-</html>
+</body></html>

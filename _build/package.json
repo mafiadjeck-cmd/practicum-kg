@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"node build.cjs","test":"node verify.cjs"},"dependencies":{"cheerio":"1.2.0","sharp":"0.35.6"}}

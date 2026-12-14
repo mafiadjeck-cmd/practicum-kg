@@ -1,4 +1,4 @@
-var langBtns = document.querySelectorAll('.lang-btn');
+var langBtns = document.querySelectorAll('button.lang-btn');
   function setLanguage(lang){
     lang = lang === 'ky' ? 'ky' : 'ru';
     document.documentElement.setAttribute('lang-mode',lang);
@@ -8,9 +8,7 @@ var langBtns = document.querySelectorAll('.lang-btn');
     try{localStorage.setItem('praktikum-language',lang);}catch(e){}
   }
   langBtns.forEach(function(b){b.addEventListener('click',function(){setLanguage(b.dataset.lang);});});
-  var preferredLang=new URLSearchParams(location.search).get('lang');
-  if(preferredLang==='ru'||preferredLang==='ky')setLanguage(preferredLang);
-  else try{setLanguage(localStorage.getItem('praktikum-language')||'ru');}catch(e){setLanguage('ru');}
+  setLanguage(document.documentElement.lang);
   var burger=document.getElementById('burgerBtn');
   var header=document.getElementById('siteHeader');
   function closeMenu(){header.classList.remove('nav-open');burger.setAttribute('aria-expanded','false');}

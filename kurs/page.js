@@ -27,8 +27,7 @@ function setLanguage(language) {
     for (const key of campaignKeys) {
       if (currentUrl.searchParams.has(key)) url.searchParams.set(key, currentUrl.searchParams.get(key));
     }
-    if (language === 'ky' || url.pathname === '/') url.searchParams.set('lang', language);
-    else url.searchParams.delete('lang');
+    url.searchParams.delete('lang');
     link.href = url.href;
   }
 }
@@ -63,19 +62,7 @@ function track(event) {
   }
 }
 
-const requestedLanguage = currentUrl.searchParams.get('lang');
-setLanguage(requestedLanguage === 'ky' ? 'ky' : 'ru');
-for (const button of languageButtons) {
-  button.addEventListener('click', () => {
-    const language = button.dataset.lang;
-    setLanguage(language);
-    if (language === 'ky') currentUrl.searchParams.set('lang', language);
-    else currentUrl.searchParams.delete('lang');
-    currentUrl.hash = location.hash;
-    history.replaceState(null, '', currentUrl);
-    track(language === 'ky' ? 'lang_kg' : 'lang_ru');
-  });
-}
+setLanguage(document.documentElement.lang);
 for (const link of whatsappButtons) link.addEventListener('click', () => track('whatsapp_click'));
 for (const link of document.querySelectorAll('a[href^="tel:"]')) {
   link.addEventListener('click', () => track('phone_click'));
