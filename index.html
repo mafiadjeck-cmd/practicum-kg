@@ -134,7 +134,7 @@
 </main>
 <script src="https://practicum.kg/home-navigation.js?v=1"></script>
   <script src="/site-contacts.js?v=1"></script>
-  <script src="/admin/video-url.js?v=3"></script>
+  <script src="/admin/video-url.js?v=4"></script>
   <script>
     (async function loadSite() {
       const fallback = new URL('base.html', location.href);
@@ -148,6 +148,11 @@
         }
         html = PraktikumContacts.upgradeHome(html);
         html = PraktikumVideoUrl.upgradeSocialVideo(html);
+        // Older CMS copies send JSON blobs via a credentialed CORS preflight.
+        // The event endpoint also accepts JSON strings as text/plain, as on /kurs/.
+        html = html.replace(
+          "var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon(API+'/event',b))return",
+          "if(navigator.sendBeacon(API+'/event',body))return");
         // Previously published CMS copies can still contain the old headline.
         html = html
           .replace('data-content-key="text-009">Бухучёт, 1С и налоги с нуля за 1,5 месяца</span>', 'data-content-key="text-009">Бухучёт, 1С и налоги с нуля.</span>')

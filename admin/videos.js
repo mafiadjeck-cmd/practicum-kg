@@ -51,7 +51,6 @@
         player.setAttribute('title',title);
         player.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
         player.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
-        player.setAttribute('allowfullscreen','');
       } else {
         player.setAttribute('aria-labelledby',titleId);
         player.setAttribute('controls','');

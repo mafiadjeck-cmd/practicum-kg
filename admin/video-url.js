@@ -49,7 +49,12 @@ const socialTitleKy = 'Биз социалдык тармактарда';
 function upgradeSocialVideo(html) {
   const profile = html.match(/"instagram":"(https:\/\/www\.instagram\.com\/[A-Za-z0-9_.]+\/)"/)?.[1] ||
     'https://www.instagram.com/practikum_buhgalter.kg/';
+  // Earlier CMS publications include both fullscreen permissions on the same player.
   return html
+    .replace(/<iframe\b[^>]*>/gi, frame => {
+      if (!/\sallow=["'][^"']*\bfullscreen\b/i.test(frame)) return frame;
+      return frame.replace(/\sallowfullscreen(?:=["'](?:allowfullscreen)?["'])?(?=\s|>)/i, '');
+    })
     .replace(/<section\b(?=[^>]*\bid="videos")[^>]*>[\s\S]*?<\/section>/, gallery =>
       gallery.replace(/<article\b[^>]*>[\s\S]*?<\/article>/g, card => {
         if (!/src="https:\/\/www\.instagram\.com\/(?:p|reel)\/DdsfT9yRftn\/embed\/"/.test(card)) return card;
