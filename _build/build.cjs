@@ -97,6 +97,11 @@ function generate(ky){
     else html=shell(url,t(tools[kind][0]),t(tools[kind][1]),toolBody(kind,t)+links(kind==='test'?[hub+'zadachi-1c/','/kurs/1c/']:kind==='zadachi-1c'?['/kurs/1c/','/kurs/1c-bishkek/']:kind==='dokumenty'?['/materials.html','/kurs/esf-ettn/']:['/kurs/nalogi/',hub+'dokumenty/']),kind);
     const $=cheerio.load(html);
     $('[data-generated]').remove();
+    if(url==='/'){
+      $('link[href^="https://fonts.googleapis.com"],link[href^="https://fonts.gstatic.com"]').remove();
+      $('head').prepend('<link rel="preload" href="/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><style>'+read('fonts/home.css')+'</style>');
+      $('meta[charset]').prependTo('head');
+    }
     const canonical=root+loc(url);
     $('html').attr('lang',lang);
     if(url==='/') { $('html').attr('lang-mode',lang); $('meta[name=robots]').remove() }
