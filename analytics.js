@@ -20,10 +20,19 @@
     allow_ad_personalization_signals: false,
   });
 
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-  document.head.append(tag);
+  // GTM loads GA4 when it processes the config above. Keep a direct loader
+  // for cached pages or a failed container, without racing the async script.
+  function ensureAnalytics() {
+    const src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    if (Array.from(document.scripts).some(script => script.src.startsWith(src))) return;
+    if (window.google_tag_manager?.[measurementId]) return;
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = src;
+    document.head.append(tag);
+  }
+  if (!window.gtag || document.readyState === 'complete') ensureAnalytics();
+  else window.addEventListener('load', ensureAnalytics, { once: true });
 
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');

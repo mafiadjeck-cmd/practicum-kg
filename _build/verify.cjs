@@ -32,7 +32,7 @@ const policies=$('meta[http-equiv="Content-Security-Policy"]');
     check(!$('.contact-photo-wrap').length&&$('.map-link').attr('href').includes('74.584031,42.872848'),url+' directions');
   }
 
-  for(const selector of ['title','h1','link[rel="canonical"]','meta[name=description]','script[src="/analytics.js?v=2"]']) check($(selector).length===1,url+' '+selector);
+  for(const selector of ['title','h1','link[rel="canonical"]','meta[name=description]','script[src="/analytics.js?v=3"]']) check($(selector).length===1,url+' '+selector);
   check($('html').attr('lang')===lang,url+' lang');
   check(!titles.has($('title').text()),url+' duplicate title');titles.add($('title').text());
   check(!$('meta[name="robots"]').length,url+' robots');

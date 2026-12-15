@@ -208,7 +208,7 @@ function generate(ky){
       const item=new URL(value,root+url);
       if(item.origin!==root)return;
       if(ky&&pages.includes(item.pathname))item.pathname='/ky'+item.pathname;
-      if(item.pathname==='/analytics.js')item.search='?v=2';
+      if(item.pathname==='/analytics.js')item.search='?v=3';
       if(item.pathname==='/enrollment.js'||item.pathname==='/kurs/page.js')item.search='?v=6';
       node.attr(key,item.pathname+item.search+item.hash);
     });
