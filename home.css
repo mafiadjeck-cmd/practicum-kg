@@ -247,10 +247,11 @@
   .contact-row div{font-size:15.5px;}
   .contact-row .label{display:block; font-size:12px; color:rgba(242,246,250,.55); text-transform:none; margin-bottom:2px;}
   .contact-map{container-type:inline-size;min-width:0;display:grid;grid-template-rows:minmax(410px,1fr) auto;background:#edf3f6;}
-  .contact-map iframe{display:block;width:100%;height:100%;border:0;}
-  @container (max-width:460px){.contact-map iframe{width:125%;height:125%;transform:scale(.8);transform-origin:top left;}}
-  @container (max-width:365px){.contact-map iframe{width:142.85%;height:142.85%;transform:scale(.7);}}
-  @container (max-width:319px){.contact-map iframe{width:166.66%;height:166.66%;transform:scale(.6);}}
+  .map-viewport{min-width:0;position:relative;overflow:hidden;}
+  .map-viewport iframe{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;transform-origin:top left;}
+  @container (max-width:460px){.map-viewport iframe{width:125%;height:125%;transform:scale(.8);}}
+  @container (max-width:365px){.map-viewport iframe{width:142.86%;height:142.86%;transform:scale(.7);}}
+  @container (max-width:319px){.map-viewport iframe{width:166.67%;height:166.67%;transform:scale(.6);}}
   .contact-map .map-link{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:16px 20px;background:#fff;color:#041f32;font-size:15px;line-height:1.5;text-decoration:none;}
   .map-link .map-cta{color:#bd1525;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
   .contact-map .map-link:focus-visible{outline:3px solid #bd1525;outline-offset:-3px;}
