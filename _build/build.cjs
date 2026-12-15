@@ -52,6 +52,10 @@ const extras={
 };
 // Hash the final serialized script text, after translation and whitespace normalization.
 function protectPage(html){
+  // A single shared Google queue. Hash the bootstrap together with the other inline scripts.
+  const googleTag = '<script data-generated async src="https://www.googletagmanager.com/gtm.js?id=GTM-MC34G2B9"></script>'+
+    "<script data-generated>window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});gtag('js',new Date());</script>";
+  html=html.replace(/<head>(<meta charset=[^>]*>)?/i,match=>match+googleTag);
   const hashes=[];
   for(const [,attrs,body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
     if(!body.trim()||/\bsrc=|application\/(?:ld\+)?json/.test(attrs))continue;
@@ -60,11 +64,11 @@ function protectPage(html){
   }
   const rules=[
     "default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'self'",
-    "script-src 'self' https://www.googletagmanager.com "+hashes.join(' '),
+    "script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com/pagead/ https://www.google.com/pagead/ "+hashes.join(' '),
     "style-src 'self' 'unsafe-inline'", "font-src 'self'",
-    "frame-src https://widgets.2gis.com https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com",
-    "connect-src 'self' https://praktikum-cms-api.onrender.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-    "img-src 'self' data: https://practicum.kg https://*.google-analytics.com https://www.googletagmanager.com",
+    "frame-src https://www.googletagmanager.com https://widgets.2gis.com https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com",
+    "connect-src 'self' https://praktikum-cms-api.onrender.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.kg https://ad.doubleclick.net",
+    "img-src 'self' data: https://practicum.kg https://*.google-analytics.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://www.google.kg",
     "media-src 'self' https: blob:"
   ];
   const security='<meta data-generated http-equiv="Content-Security-Policy" content="'+rules.join('; ')+'"><meta data-generated name="referrer" content="strict-origin-when-cross-origin">';
@@ -204,6 +208,7 @@ function generate(ky){
       const item=new URL(value,root+url);
       if(item.origin!==root)return;
       if(ky&&pages.includes(item.pathname))item.pathname='/ky'+item.pathname;
+      if(item.pathname==='/analytics.js')item.search='?v=2';
       if(item.pathname==='/enrollment.js'||item.pathname==='/kurs/page.js')item.search='?v=6';
       node.attr(key,item.pathname+item.search+item.hash);
     });

@@ -10,8 +10,9 @@
   const pageReferrer = document.referrer ? new URL(document.referrer).origin : '';
 
   window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  gtag('js', new Date());
+  // Older cached pages still need their own bootstrap.
+  const gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  if (!window.gtag) gtag('js', new Date());
   gtag('config', measurementId, {
     page_location: pageLocation.href,
     page_referrer: pageReferrer,
@@ -28,7 +29,7 @@
     const link = event.target.closest?.('a[href]');
     if (!link) return;
     const url = new URL(link.href);
-    if (url.protocol === 'tel:') gtag('event', 'phone_click');
-    else if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') gtag('event', 'whatsapp_click');
+    if (url.protocol === 'tel:') gtag('event', 'phone_click', { send_to: measurementId });
+    else if (url.hostname === 'wa.me' || url.hostname === 'api.whatsapp.com') gtag('event', 'whatsapp_click', { send_to: measurementId });
   }, true);
 })();

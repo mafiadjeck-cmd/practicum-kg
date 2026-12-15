@@ -22,13 +22,17 @@ const policies=$('meta[http-equiv="Content-Security-Policy"]');
     const hash=require('node:crypto').createHash('sha256').update($(el).text()).digest('base64');
     check(scriptPolicy.includes("'sha256-"+hash+"'"),url+' script hash '+i);
   });
+  const gtm=$('head script[src^="https://www.googletagmanager.com/gtm.js"]');
+  check(gtm.length===1&&gtm.attr('src')==='https://www.googletagmanager.com/gtm.js?id=GTM-MC34G2B9'&&gtm.is('[async]'),url+' GTM');
+  check(gtm.next('script').text().includes("gtag('js',new Date())"),url+' Google tag bootstrap');
+  check(scriptPolicy.includes('https://www.googletagmanager.com')&&policy.includes('https://googleads.g.doubleclick.net'),url+' Ads CSP');
   if(base==='/'){
     const frame=$('#contact iframe');
     check(frame.length===1&&frame.attr('src').startsWith('https://widgets.2gis.com/widget?')&&frame.attr('src').includes('70000001089574839')&&frame.attr('loading')==='lazy',url+' 2GIS');
     check(!$('.contact-photo-wrap').length&&$('.map-link').attr('href').includes('74.584031,42.872848'),url+' directions');
   }
 
-  for(const selector of ['title','h1','link[rel="canonical"]','meta[name=description]','script[src="/analytics.js"]']) check($(selector).length===1,url+' '+selector);
+  for(const selector of ['title','h1','link[rel="canonical"]','meta[name=description]','script[src="/analytics.js?v=2"]']) check($(selector).length===1,url+' '+selector);
   check($('html').attr('lang')===lang,url+' lang');
   check(!titles.has($('title').text()),url+' duplicate title');titles.add($('title').text());
   check(!$('meta[name="robots"]').length,url+' robots');
