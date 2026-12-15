@@ -12,6 +12,22 @@ function check(value,msg){if(!value)errors.push(msg)}
 for(const [url,$] of pages){
   const lang=url.startsWith('/ky/')?'ky':'ru',base=lang==='ky'?url.slice(3):url;
   graph.set(url,new Set());
+const policies=$('meta[http-equiv="Content-Security-Policy"]');
+  const policy=policies.attr('content')||'';
+  check(policies.length===1&&policy.includes("object-src 'none'")&&policy.includes("base-uri 'none'"),url+' CSP');
+  const scriptPolicy=policy.split(';').find(item=>item.trim().startsWith('script-src '))||'';
+  check(scriptPolicy.includes("'self'")&&!/unsafe-inline|unsafe-eval/.test(scriptPolicy),url+' scripts');
+  $('script:not([src])').each((i,el)=>{
+    if($(el).attr('type')?.includes('json')||!$(el).text().trim())return;
+    const hash=require('node:crypto').createHash('sha256').update($(el).text()).digest('base64');
+    check(scriptPolicy.includes("'sha256-"+hash+"'"),url+' script hash '+i);
+  });
+  if(base==='/'){
+    const frame=$('#contact iframe');
+    check(frame.length===1&&frame.attr('src').startsWith('https://widgets.2gis.com/widget?')&&frame.attr('src').includes('70000001089574839')&&frame.attr('loading')==='lazy',url+' 2GIS');
+    check(!$('.contact-photo-wrap').length&&$('.map-link').attr('href').includes('74.584031,42.872848'),url+' directions');
+  }
+
   for(const selector of ['title','h1','link[rel="canonical"]','meta[name=description]','script[src="/analytics.js"]']) check($(selector).length===1,url+' '+selector);
   check($('html').attr('lang')===lang,url+' lang');
   check(!titles.has($('title').text()),url+' duplicate title');titles.add($('title').text());

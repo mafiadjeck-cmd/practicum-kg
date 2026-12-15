@@ -50,6 +50,27 @@ const extras={
  'От чего зависит стоимость?|Баасы эмнеге жараша болот?',
  'Для оценки укажите количество операций и сотрудников, используемую программу и периоды, где остались непроверенные документы.|Баа үчүн операциялардын жана кызматкерлердин санын, колдонгон программаны жана текшериле элек мезгилдерди жазыңыз.']
 };
+// Hash the final serialized script text, after translation and whitespace normalization.
+function protectPage(html){
+  const hashes=[];
+  for(const [,attrs,body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+    if(!body.trim()||/\bsrc=|application\/(?:ld\+)?json/.test(attrs))continue;
+    const hash=require('node:crypto').createHash('sha256').update(body.replace(/\r\n?/g,'\n')).digest('base64');
+    hashes.push("'sha256-"+hash+"'");
+  }
+  const rules=[
+    "default-src 'self'", "base-uri 'none'", "object-src 'none'", "form-action 'self'",
+    "script-src 'self' https://www.googletagmanager.com "+hashes.join(' '),
+    "style-src 'self' 'unsafe-inline'", "font-src 'self'",
+    "frame-src https://widgets.2gis.com https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com",
+    "connect-src 'self' https://praktikum-cms-api.onrender.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+    "img-src 'self' data: https://practicum.kg https://*.google-analytics.com https://www.googletagmanager.com",
+    "media-src 'self' https: blob:"
+  ];
+  const security='<meta data-generated http-equiv="Content-Security-Policy" content="'+rules.join('; ')+'"><meta data-generated name="referrer" content="strict-origin-when-cross-origin">';
+  return html.replace(/<head>(<meta charset=[^>]*>)?/i,match=>match+security);
+}
+
 function generate(ky){
   const lang=ky?'ky':'ru',loc=url=>(ky?'/ky':'')+url;
   const t=pair=>pair.split('|')[ky?1:0]||pair.split('|')[0];
@@ -143,6 +164,7 @@ function generate(ky){
         for(const path of list) $('.directory-group .directory-links').eq(i).append(`<li><a class="directory-link" href="${loc(path)}">${t(catalogue[path])}</a></li>`);
       }
       $('img').each((_,el)=>$(el).attr('data-original',$(el).attr('src')));
+      if(ky) $('.contact-map iframe').attr('title','Практикум 2ГИС картасында, Бишкек, Токтогул көчөсү, 208/1');
       $('#videos iframe').each((_,el)=>$(el).attr('data-embed',$(el).attr('src')).removeAttr('src'));
       $('script[src*="home-navigation"]').attr('src','/home-navigation.js?v=2');
       $('script:not([src],[type])').each((_,el)=>{
@@ -174,7 +196,7 @@ function generate(ky){
         if(!code.includes('content-ready')||code.includes("querySelectorAll('.video-play')"))throw Error('homepage script mismatch');
         $(el).text(code);
       });
-      for(const path of ['site-contacts.js','admin/video-url.js','admin/videos.js','home-sync.js']) $('body').append(`<script defer src="/${path}?v=6"></script>`);
+      for(const path of ['site-contacts.js','admin/video-url.js','admin/videos.js','home-sync.js']) $('body').append(`<script defer src="/${path}?v=7"></script>`);
     }
     $('[href],[src]').each((_,el)=>{
       const node=$(el),key=node.attr('src')?'src':'href',value=node.attr(key);
@@ -196,7 +218,7 @@ function generate(ky){
       else if(!el.closest('header').length) el.attr({decoding:'async',loading:'lazy'});
     });
     if(ky) $('.ru').not('[data-enrollment] .ru').remove();
-    write(file(loc(url)),$.html().replace(/[ \t]+$/gm,'').replace(/\n[ \t]*\n(?:[ \t]*\n)*/g,'\n'));
+    write(file(loc(url)),protectPage($.html().replace(/[ \t]+$/gm,'').replace(/\n[ \t]*\n(?:[ \t]*\n)*/g,'\n')));
   }
 }
 const photos=new Map();

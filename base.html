@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://practicum.kg/home.css?v=2">
+<link rel="stylesheet" href="https://practicum.kg/home.css?v=3">
 </head>
 <body>
 
@@ -532,12 +532,12 @@
             <a href="https://www.instagram.com/practikum_buhgalter.kg/" target="_blank" rel="noopener">Instagram ↗</a>
           </div>
         </div>
-        <div class="contact-photo-wrap">
-          <img loading="lazy" src="https://practicum.kg/media/fd733ea3286b.jpg" alt="Улица Токтогула, Бишкек">
-          <svg class="map-pin" viewBox="0 0 24 32" fill="none">
-            <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20c0-6.6-5.4-12-12-12z" fill="#BD1525" />
-            <circle cx="12" cy="12" r="5" fill="#F2F6FA" />
-          </svg>
+        <div class="contact-map">
+          <iframe title="Практикум на карте 2ГИС, Бишкек, ул. Токтогула, 208/1" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A42.872848%2C%22lon%22%3A74.584031%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22bishkek%22%7D%2C%22org%22%3A%2270000001089574839%22%7D" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <a class="map-link" href="https://2gis.kg/bishkek/center/74.584031,42.872848/zoom/16/routeTab/rsType/bus/to/74.584031,42.872848%E2%95%8EПрактикум" target="_blank" rel="noopener">
+            <span class="i18n ru">Практикум · Токтогула, 208/1 · 4 этаж</span><span class="i18n ky">Практикум · Токтогул көчөсү, 208/1 · 4-кабат</span>
+            <span class="i18n ru map-cta">Маршрут в 2ГИС ↗</span><span class="i18n ky map-cta">2ГИСтен багыт алуу ↗</span>
+          </a>
         </div>
       </div>
     </div>
@@ -655,7 +655,7 @@
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const state={category:'all',query:'',question:0,answers:[],done:false,ledgerDone:false,ledgerRunning:false};
   const categories=[['all','Все','Баары'],['laws','Законы','Мыйзамдар'],['forms','Бланки','Бланктар'],['services','Сервисы','Сервистер'],['study','Для практики','Практика үчүн']];
-  const safeUrl=url=>{try{const u=new URL(url);return u.protocol==='https:'?u.href:null;}catch{return null;}};
+  const safeUrl=url=>{try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port?u.href:null;}catch{return null;}};
   function renderFilters(){
     $('resourceFilters').replaceChildren(...categories.map(([id,ru,ky])=>{const b=el('button','filter-button',wording(ru,ky));b.type='button';b.setAttribute('aria-pressed',String(state.category===id));b.dataset.category=id;b.addEventListener('click',()=>{state.category=id;for(const node of $('resourceFilters').children)node.setAttribute('aria-pressed',String(node.dataset.category===id));renderResources();});return b;}));
   }

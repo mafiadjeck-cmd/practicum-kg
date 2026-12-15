@@ -27,6 +27,13 @@
     const incoming = template.content;
     const data = JSON.parse(incoming.querySelector('#site-data').textContent);
     if (data.schemaVersion !== 1 || !Array.isArray(data.groups) || !data.settings) return;
+    const settings=data.settings;
+    if(!/^\+996\d{9}$/.test(settings.phone)||!/^996\d{9}$/.test(settings.whatsapp)||
+       String(settings.phoneLabel).replace(/\D/g,'')!==settings.phone.slice(1))return;
+    if(![data.resources,data.questions,data.groups,data.videos].every(rows=>Array.isArray(rows)&&rows.length<=500&&rows.every(r=>r&&typeof r==='object'))||!data.questions.length)return;
+    for(const item of data.resources){
+      if(item.download&&(!/^[^/\\]+\.(csv|txt)$/i.test(item.download.filename)||!/^text\/(plain|csv)(;|$)/i.test(item.download.mime)))return;
+    }
     const texts = new Map(Array.from(incoming.querySelectorAll('[data-content-key]'), el => [el.dataset.contentKey, el]));
     for (const el of document.querySelectorAll('[data-content-key]')) {
       const key = el.dataset.contentKey;
