@@ -49,3 +49,20 @@
 .languages a[aria-current=page]{background:#102638;color:#fff}
 .lang-btn[data-locale]{padding:5px 7px}
 @media(max-width:360px){.lang-btn[data-locale]{min-width:29px;min-height:36px;padding:4px}}
+.course-reference{margin:24px 0 0;line-height:1.55}
+.course-reference a{color:#911928;font-weight:650;text-underline-offset:.23em}
+.compare-formats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,3vw,34px)}
+.compare-formats section{border-top:3px solid #102638;padding-top:12px;min-width:0}
+.compare-formats h3{margin:0;font:700 1.13rem/1.35 system-ui}
+.tutor-profile{display:grid;grid-template-columns:124px minmax(0,1fr);column-gap:24px;align-items:start;border-bottom:1px solid #ccd7de;padding-block:24px;scroll-margin-top:90px}
+.tutor-profile img{border-radius:50%;object-fit:cover}
+.guide .tutor-profile h2{margin:0 0 .45em;font-size:clamp(23px,3vw,30px)}
+.tutor-question{grid-column:1/-1;border-left:3px solid #a91427;padding-left:16px}
+.student-quote{margin:1.5em 0;padding:0 0 0 18px;border-left:3px solid #54748a}
+.student-quote blockquote{margin:0;font: 1.18em/1.5 Georgia,serif}
+.student-quote figcaption{margin-top:.4em;color:#425969}
+.guide .shop-day{list-style:none;padding:0}
+.shop-day li{display:grid;grid-template-columns:4.25rem 1fr;gap:.4rem;border-top:1px solid #c9d4dc;padding-block:16px}
+.shop-day time{font-variant-numeric:tabular-nums;font-weight:700;color:#a91427}
+.shop-day li p{margin:.35em 0 0}
+@media(max-width:560px){.compare-formats,.tutor-profile{grid-template-columns:1fr}.tutor-profile img{width:88px;height:88px;margin-bottom:14px}.shop-day li{grid-template-columns:3.4rem 1fr}}

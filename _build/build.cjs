@@ -2,6 +2,7 @@ const fs=require('node:fs'),path=require('node:path');
 const cheerio=require('cheerio'),sharp=require('sharp');
 const entries=require('./directions.cjs');
 const {tools,toolBody}=require('./tools.cjs');
+const {choice,team,practice,people,guides,buildGuide}=require('./guides.cjs');
 const root='https://practicum.kg';
 process.chdir(path.join(__dirname,'..'));
 function write(file,text){
@@ -23,13 +24,14 @@ const catalogue=Object.fromEntries(Object.entries(legacy).map(([key,[ru,ky]])=>[
 for(const [url,h] of entries) catalogue[url]=h;
 catalogue[hub]='Инструменты бухгалтера|Бухгалтердин куралдары';
 for(const [key,[name]] of Object.entries(tools)) catalogue[hub+key+'/']=name;
+for(const [url,[label]] of Object.entries(guides))catalogue[url]=label;
 const pages=Object.keys(catalogue);
-const groups=['/kurs/','/kurs/online/','/kurs/ceny/','/kurs/1c-bishkek/','/kurs/nalogi/','/kurs/esf-ettn/'];
+const groups=[choice,team,practice,'/kurs/','/kurs/online/','/kurs/ceny/','/kurs/1c-bishkek/','/kurs/nalogi/','/kurs/esf-ettn/'];
 const service=['/uslugi/','/uslugi/ip-osoo/'];
 const related={
- '/kurs/':['/kurs/ceny/','/kurs/1c-bishkek/','/kurs/nalogi/','/kurs/esf-ettn/',hub+'test/'],
- '/kurs/online/':['/kurs/ceny/','/kurs/nalogi/',hub+'edinyy-nalog/','/kurs/esf-ettn/'],
- '/kurs/1c/':[hub+'zadachi-1c/','/kurs/1c-bishkek/'],
+ '/kurs/':[choice,team,practice,'/kurs/ceny/','/kurs/1c-bishkek/','/kurs/nalogi/','/kurs/esf-ettn/',hub+'test/'],
+ '/kurs/online/':[choice,team,'/kurs/ceny/','/kurs/nalogi/',hub+'edinyy-nalog/','/kurs/esf-ettn/'],
+ '/kurs/1c/':[practice,hub+'zadachi-1c/','/kurs/1c-bishkek/'],
  '/uslugi/':['/uslugi/ip-osoo/',hub+'dokumenty/',hub+'kalendar/'],
  '/materials.html':['/kurs/esf-ettn/',hub+'dokumenty/',hub+'zadachi-1c/']
 };
@@ -76,6 +78,7 @@ function protectPage(html){
 }
 
 function generate(ky){
+  const source=cheerio.load(read('base.html'));
   const lang=ky?'ky':'ru',loc=url=>(ky?'/ky':'')+url;
   const t=pair=>pair.split('|')[ky?1:0]||pair.split('|')[0];
   const link=url=>`<a href="${loc(url)}">${t(catalogue[url])}</a>`;
@@ -90,13 +93,13 @@ function generate(ky){
     const isHub=url===hub;
     const parent=svc?'/uslugi/':groups.includes(url)?'/kurs/':hub;
     const itemlist=Object.entries(tools).map(([k,[label,summary]])=>`<a href="${loc(hub+k+'/')}">${t(label)} ↗<small>${t(summary)}</small></a>`).join('');
-    const nav=svc?['/uslugi/',hub+'dokumenty/',hub+'kalendar/']:kind?[hub,'/kurs/',kind==='zadachi-1c'?'/kurs/1c/':'/kurs/online/']:['/kurs/','/kurs/ceny/',hub];
+    const nav=guides[url]?['/kurs/','/kurs/ceny/',choice,team,practice]:svc?['/uslugi/',hub+'dokumenty/',hub+'kalendar/']:kind?[hub,'/kurs/',kind==='zadachi-1c'?'/kurs/1c/':'/kurs/online/']:['/kurs/','/kurs/ceny/',hub];
     const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:['/',...isHub?[]:[parent],url].map((path,i)=>({'@type':'ListItem',position:i+1,name:t(catalogue[path]),item:root+loc(path)}))};
     return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title} | Практикум</title><meta name="description" content="${desc}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/kurs/style.css?v=3">
     <script type="application/ld+json">${JSON.stringify(schema)}</script>
     <script defer src="/analytics.js"></script>${kind?'<script defer src="/calculations.js?v=1"></script>':''}
-    ${url==='/kurs/ceny/'?'<script defer src="/admin/groups.js"></script><script defer src="/enrollment.js?v=5"></script>':''}</head>
+    ${(url==='/kurs/ceny/'||url===choice)?'<script defer src="/admin/groups.js"></script><script defer src="/enrollment.js?v=5"></script>':''}</head>
     <body class="guide"><header class="topbar"><div class="wrap header-content"><a class="brand" href="/"><img src="/kurs/logo.jpg" alt="" width="38" height="38">Практикум</a><div class="header-actions"><a class="nav-phone" href="tel:+996${phoneN}">+996 ${phone}</a><div class="language"><button data-lang="ru">RU</button><button data-lang="ky">KG</button></div></div></div></header>
     <main class="wrap"><nav class="path">${link('/')}${isHub?'':' / '+link(parent)}</nav>
     <h1>${title}</h1><p class="intro">${desc}</p>
@@ -111,12 +114,15 @@ function generate(ky){
     const kind=url.slice(hub.length,-1);
     let html;
     if(legacy[url]) html=read(url==='/'?'base.html':file(url));
-    else if(entry){
+    else if(guides[url]){
+      const [title,description]=guides[url];
+      html=shell(url,t(title),t(description),buildGuide({url,t,loc,link,links,faq,panel,source,lang}));
+    } else if(entry){
       const [,title,intro,...parts]=entry;
-      const body=(url==='/kurs/ceny/'?panel(false)+panel(true)+'<p class="sources"><a href="https://2gis.kg/bishkek/firm/70000001089574839/tab/prices">'+t('Прайс центра в 2ГИС|2ГИСтеги баалар')+'</a> · '+t('В карточке от 12 ноября 2026 года курс «3 в 1» указан за 22 000 сом без уточнения формата. Цену своей группы подтвердите перед оплатой.|2026-жылдын 12-ноябрындагы маалыматта «3 в 1» курсу 22 000 сом деп көрсөтүлгөн. Окуу форматы жазылган эмес. Төлөөрдөн мурун өз тобуңуздун баасын тактаңыз.')+'</p>':'')+
+      const body=(url==='/kurs/ceny/'?panel(false)+panel(true)+'<p class="sources"><a href="https://2gis.kg/bishkek/firm/70000001089574839/tab/prices">'+t('Прайс центра в 2ГИС|2ГИСтеги баалар')+'</a> · '+t('В карточке может быть указана цена без уточнения формата. Перед оплатой подтвердите стоимость выбранной группы у администратора.|Карточкада окуу форматы көрсөтүлбөшү мүмкүн. Төлөөрдөн мурун өзүңүз тандаган топтун баасын администратордон тактаңыз.')+'</p>':'')+
         `<h2>${service.includes(url)?t('Порядок работы|Иштөө тартиби'):t('Что разберём|Эмнени үйрөнөбүз')}</h2>
         <ol>${parts.slice(0,3).map(item=>'<li>'+t(item)+'</li>').join('')}</ol>
-        <h2>${t('Пример из практики|Практикалык мисал')}</h2><p class="example">${t(parts[3])}</p>${links(parts.slice(-2))}${faq(parts.slice(4))}`;
+        <h2>${t('Пример из практики|Практикалык мисал')}</h2><p class="example">${t(parts[3])}</p>${links([...parts.slice(-2),...url==='/kurs/ceny/'?[choice,team]:url==='/kurs/1c-bishkek/'?[practice]:[]])}${faq(parts.slice(4))}`;
       html=shell(url,t(title),t(intro),body);
     } else if(url===hub) html=shell(url,t(catalogue[hub])+' · Кыргызстан',t('Бесплатные калькуляторы, календарь, задачи по 1С и образцы для работы с документами. Без регистрации.|Акысыз эсептегичтер, календарь, 1С тапшырмалары жана документ үлгүлөрү. Катталуунун кереги жок.'),'');
     else html=shell(url,t(tools[kind][0]),t(tools[kind][1]),toolBody(kind,t)+links(kind==='test'?[hub+'zadachi-1c/','/kurs/1c/']:kind==='zadachi-1c'?['/kurs/1c/','/kurs/1c-bishkek/']:kind==='dokumenty'?['/materials.html','/kurs/esf-ettn/']:['/kurs/nalogi/',hub+'dokumenty/']),kind);
@@ -146,7 +152,7 @@ function generate(ky){
     $('link[rel=canonical], link[hreflang], meta[property="og:url"],meta[property="og:title"],meta[property="og:description"]').remove();
     $('head').append(`<link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="ru" href="${root+url}"><link rel="alternate" hreflang="ky" href="${root+'/ky'+url}"><link rel="alternate" hreflang="x-default" href="${root+url}">
       <meta property="og:url" content="${canonical}"><meta property="og:title" content="${$('title').text()}"><meta property="og:description" content="${$('meta[name=description]').attr('content')}">
-      <link data-generated rel="stylesheet" href="/study.css?v=1"><script data-generated defer src="/locale.js?v=1"></script>`);
+      <link data-generated rel="stylesheet" href="/study.css?v=2"><script data-generated defer src="/locale.js?v=1"></script>`);
     $('.language').removeAttr('hidden');
     if(url==='/uslugi/') $('script:not([src],[type])').remove();
     $('[data-lang],[data-language],[data-locale]').each((_,el)=>{
@@ -155,6 +161,7 @@ function generate(ky){
       const active=language===lang;
       $(el).replaceWith(`<a class="${url==='/'?'lang-btn '+(active?'is-active':''):''}" data-locale="${language}" hreflang="${language}" lang="${language}" href="${(language==='ky'?'/ky':'')+url}" ${active?'aria-current="page"':''}>${language==='ky'?'KG':'RU'}</a>`);
     });
+    require('./course-meta.cjs')({$,url,lang,loc,t,link,canonical,root,people,choice,team,practice,guides});
     if(url==='/materials.html'){
       $('script:not([src],[type])').each((_,el)=>$(el).text($(el).text().replace(/const lang =[\s\S]*?if \(location.hash === '#esf'/,"const lang = document.documentElement.lang;\n    if (location.hash === '#esf'")));
     }
@@ -223,6 +230,7 @@ function generate(ky){
       else if(!el.closest('header').length) el.attr({decoding:'async',loading:'lazy'});
     });
     if(ky) $('.ru').not('[data-enrollment] .ru').remove();
+    else if(url==='/') $('.ky').not('[data-enrollment] .ky').remove();
     write(file(loc(url)),protectPage($.html().replace(/[ \t]+$/gm,'').replace(/\n[ \t]*\n(?:[ \t]*\n)*/g,'\n')));
   }
 }
@@ -247,6 +255,11 @@ async function build(){
     ['stock','Товар;Единица;Начало;Приход;Расход;Остаток','Товар;Бирдик;Башында;Кириш;Чыгыш;Калдык','A-01;шт.;8;12;5;15'],
     ['docs','Дата;Документ;Номер;Контрагент;Сумма;Статус','Күнү;Документ;Номер;Контрагент;Сумма;Абал','01.12.2026;ЭСФ;001;ABC;2400;OK']
   ])for(const [lang,head] of [['ru',ru],['ky',ky]])write('samples/'+name+'-'+lang+'.csv','\uFEFF'+head+'\r\n'+line+'\r\n');
+  const times=['09:00','10:00','12:00','16:00'];
+  for(const [lang,header,docs] of [
+    ['ru','Время;Документ;Остаток тетрадей (шт.);Касса (сом);Банк (сом);Долг поставщику (сом)',['На начало дня','Накладная № 14','Платёж № 7','Продажа № 3']],
+    ['ky','Убакыт;Документ;Дептер калдыгы (даана);Касса (сом);Банк (сом);Жеткирүүчүгө карыз (сом)',['Күндүн башында','№ 14 коштомо кагаз','№ 7 төлөм','№ 3 сатуу']]
+  ])write('samples/shop-'+lang+'.csv','\uFEFF'+[header,...times.map((time,i)=>time+';'+docs[i]+';'+(i===0?'0;0;8000;0':';;;'))].join('\r\n')+'\r\n');
   console.log(urls.length,'pages',photos);
 }
 build().catch(e=>{console.error(e);process.exitCode=1});

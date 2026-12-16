@@ -55,6 +55,23 @@ const policies=$('meta[http-equiv="Content-Security-Policy"]');
     if(to.pathname.endsWith('.js'))new vm.Script(text(file(to.pathname)));
   });
 }
+const {choice,team,practice,people}=require('./guides.cjs');
+for(const prefix of ['','/ky']){
+  for(const slug of [choice,team,practice]){
+    const url=prefix+slug, $=pages.get(url);
+    check(graph.get(prefix+'/').has(url),'missing homepage link '+url);
+    if(!$)continue;
+    const data=$('script[type="application/ld+json"]').toArray().map(el=>JSON.parse($(el).text())).find(x=>x['@id']===site+url+'#page');
+    check(data?.publisher?.['@id']===site+'/#organization','guide schema mismatch '+url);
+    if(slug===team)check(people.every(id=>data?.mainEntity.some(p=>p.name&&p.name===$('#'+id+' h2').text()&&p.url===site+url+'#'+id&&fs.existsSync(file(new URL(p.image).pathname)))),url+' instructor details');
+    if(slug===practice){
+      const csv='/samples/shop-'+(prefix?'ky':'ru')+'.csv';
+      check($('a[href="'+csv+'"]').length===1&&text(file(csv)).trim().split(/\r?\n/).every(row=>row.split(';').length===6),url+' exercise file');
+      check(data?.mainEntity?.isAccessibleForFree===true,url+' free exercise');
+    }
+    if(slug===choice)check($('[data-enrollment]').length>=2,url+' enrolment panels');
+  }
+}
 const reached=new Set(['/']);
 for(const u of reached)for(const v of graph.get(u))reached.add(v);
 check(reached.size===pages.size,'not reachable '+urls.filter(u=>!reached.has(u)));
