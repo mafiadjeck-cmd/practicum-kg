@@ -12,6 +12,10 @@ function check(value,msg){if(!value)errors.push(msg)}
 for(const [url,$] of pages){
   const lang=url.startsWith('/ky/')?'ky':'ru',base=lang==='ky'?url.slice(3):url;
   graph.set(url,new Set());
+  const questions=$('details summary').toArray().map(el=>$(el).text().trim()).filter(label=>label.endsWith('?'));
+  check(questions.length===new Set(questions).size,url+' duplicate question');
+  $('details').each((i,el)=>check($(el).clone().find('summary').remove().end().text().trim().length>0,url+' empty answer '+i));
+
 const policies=$('meta[http-equiv="Content-Security-Policy"]');
   const policy=policies.attr('content')||'';
   check(policies.length===1&&policy.includes("object-src 'none'")&&policy.includes("base-uri 'none'"),url+' CSP');
