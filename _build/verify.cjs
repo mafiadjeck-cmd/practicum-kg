@@ -36,6 +36,15 @@ const policies=$('meta[http-equiv="Content-Security-Policy"]');
     check(!$('.contact-photo-wrap').length&&$('.map-link').attr('href').includes('74.584031,42.872848'),url+' directions');
   }
 
+  if (['/kurs/','/kurs/online/','/uslugi/','/kurs/ceny/'].includes(base)){
+    check(!$(lang==='ru'?'.ky':'.ru').length,url+' mixed translations');
+    const phone=base==='/uslugi/'?'996550632221':'996220975266';
+    check($('a[href^="https://wa.me/"]').length>0,url+' missing WhatsApp');
+    $('a[href^="https://wa.me/"],a[href^="tel:"]').each((_,el)=>check(new URL($(el).attr('href')).pathname.slice(1)===phone,url+' phone mismatch'));
+    if(base==='/kurs/')check($('#formats [data-enrollment]').length===2,url+' compare formats');
+    if(base==='/uslugi/')check($('#stoimost select').length===4,url+' estimate');
+    if(base==='/kurs/ceny/')check($('#budget input').length===2,url+' costs');
+  }
   for(const selector of ['title','h1','link[rel="canonical"]','meta[name=description]','script[src="/analytics.js?v=3"]']) check($(selector).length===1,url+' '+selector);
   check($('html').attr('lang')===lang,url+' lang');
   check(!titles.has($('title').text()),url+' duplicate title');titles.add($('title').text());

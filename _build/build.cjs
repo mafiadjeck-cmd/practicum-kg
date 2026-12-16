@@ -1,6 +1,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const cheerio=require('cheerio'),sharp=require('sharp');
 const entries=require('./directions.cjs');
+const {templates,enhance}=require('./booking.cjs');
 const {tools,toolBody}=require('./tools.cjs');
 const {choice,team,practice,people,guides,buildGuide}=require('./guides.cjs');
 const root='https://practicum.kg';
@@ -124,7 +125,8 @@ function generate(ky){
     const entry=entries.find(row=>row[0]===url);
     const kind=url.slice(hub.length,-1);
     let html;
-    if(legacy[url]) html=read(url==='/'?'base.html':file(url));
+    if(templates[url]) html=read('_build/templates/'+templates[url]+'.html');
+    else if(legacy[url]) html=read(url==='/'?'base.html':file(url));
     else if(guides[url]){
       const [title,description]=guides[url];
       html=shell(url,t(title),t(description),buildGuide({url,t,loc,link,links,faq,panel,source,lang}));
@@ -173,6 +175,7 @@ function generate(ky){
       $(el).replaceWith(`<a class="${url==='/'?'lang-btn '+(active?'is-active':''):''}" data-locale="${language}" hreflang="${language}" lang="${language}" href="${(language==='ky'?'/ky':'')+url}" ${active?'aria-current="page"':''}>${language==='ky'?'KG':'RU'}</a>`);
     });
     require('./course-meta.cjs')({$,url,lang,loc,t,link,canonical,root,people,choice,team,practice,guides});
+    enhance({$,url,lang,loc,t,root,canonical});
     if(url==='/materials.html'){
       $('script:not([src],[type])').each((_,el)=>$(el).text($(el).text().replace(/const lang =[\s\S]*?if \(location.hash === '#esf'/,"const lang = document.documentElement.lang;\n    if (location.hash === '#esf'")));
     }
@@ -185,6 +188,7 @@ function generate(ky){
       for(const [i,list] of [[0,['/kurs/ceny/','/kurs/1c-bishkek/','/kurs/nalogi/','/kurs/esf-ettn/']],[1,['/uslugi/ip-osoo/']],[2,[hub,hub+'kalendar/',hub+'zadachi-1c/']]]){
         for(const path of list) $('.directory-group .directory-links').eq(i).append(`<li><a class="directory-link" href="${loc(path)}">${t(catalogue[path])}</a></li>`);
       }
+      $('#accounting-services .service-intake').after('<p class="service-price"><a style="color:inherit;text-underline-offset:4px" href="'+loc('/uslugi/')+'#stoimost">'+t('Стоимость бухгалтерских услуг для ИП и ОсОО|ЖИ жана ЖЧК үчүн бухгалтердик кызматтардын баасы')+' ↗</a></p>');
       $('img').each((_,el)=>$(el).attr('data-original',$(el).attr('src')));
       if(ky) $('.contact-map iframe').attr('title','Практикум 2ГИС картасында, Бишкек, Токтогул көчөсү, 208/1');
       $('#videos iframe').each((_,el)=>$(el).attr('data-embed',$(el).attr('src')).removeAttr('src'));
@@ -227,7 +231,7 @@ function generate(ky){
       if(item.origin!==root)return;
       if(ky&&pages.includes(item.pathname))item.pathname='/ky'+item.pathname;
       if(item.pathname==='/analytics.js')item.search='?v=3';
-      if(item.pathname==='/enrollment.js'||item.pathname==='/kurs/page.js')item.search='?v=6';
+      if(item.pathname==='/enrollment.js'||item.pathname==='/kurs/page.js')item.search='?v=7';
       node.attr(key,item.pathname+item.search+item.hash);
     });
     $('img').each((_,img)=>{
@@ -240,7 +244,8 @@ function generate(ky){
       if(el.parents('.hero').length)el.attr('fetchpriority','high');
       else if(!el.closest('header').length) el.attr({decoding:'async',loading:'lazy'});
     });
-    if(ky) $('.ru').not('[data-enrollment] .ru').remove();
+    if(templates[url]) $(ky?'.ru':'.ky').remove();
+    else if(ky) $('.ru').not('[data-enrollment] .ru').remove();
     else if(url==='/') $('.ky').not('[data-enrollment] .ky').remove();
     write(file(loc(url)),protectPage($.html().replace(/[ \t]+$/gm,'').replace(/\n[ \t]*\n(?:[ \t]*\n)*/g,'\n')));
   }
@@ -260,7 +265,10 @@ async function build(){
   generate(true);
   generate(false);
   const urls=pages.flatMap(p=>[p,'/ky'+p]);
-  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(p=>'  <url><loc>'+root+p+'</loc></url>').join('\n')+'\n</urlset>\n');
+  // Only record dates of substantive changes to published page content.
+  const updated=new Set(['/',...Object.keys(templates),'/kurs/ceny/','/uslugi/ip-osoo/']);
+  const modified=p=>updated.has(p.replace(/^\/ky\//,'/'))?'<lastmod>2026-12-16</lastmod>':'';
+  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(p=>'  <url><loc>'+root+p+'</loc>'+modified(p)+'</url>').join('\n')+'\n</urlset>\n');
   for(const [name,ru,ky,line] of [
     ['payments','Дата;Касса;QR;Отчёт;Разница','Күнү;Касса;QR;Отчёт;Айырма','01.12.2026;7500;4500;12000;0'],
     ['stock','Товар;Единица;Начало;Приход;Расход;Остаток','Товар;Бирдик;Башында;Кириш;Чыгыш;Калдык','A-01;шт.;8;12;5;15'],

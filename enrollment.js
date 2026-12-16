@@ -30,6 +30,8 @@
         target.style.cssText='white-space:pre-line;overflow-wrap:anywhere';
       }
       panel.hidden=false;
+      panel.dataset.tuition=String(group.price);
+      panel.dispatchEvent(new Event('tuition-ready'));
     } catch { /* Keep the contact option available offline. */ }
   }
   const refresh=()=>panels.forEach(fill);

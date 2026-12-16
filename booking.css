@@ -1,0 +1,27 @@
+.booking-path{font-size:.92rem;line-height:1.6;color:var(--muted);margin-bottom:clamp(14px,2vw,24px)}
+.booking-path a,.booking-modes a,.booking-quote .text-link,.hero-location a{color:#8e1724;text-underline-offset:4px;font-weight:650}
+.booking-path a{margin-right:5px}
+.booking-path span{margin-left:5px}
+.booking-quote,.booking-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:start}
+.booking-modes{margin-top:24px;align-items:stretch;gap:22px}
+.booking-modes article,.booking-box{border-top:3px solid #a21a27;background:#f3f6f8;padding:clamp(18px,2.5vw,30px);overflow-wrap:anywhere}
+.booking-modes article{display:flex;flex-direction:column;border-color:#102638}
+.booking-modes p,.booking-quote p{margin:9px 0;color:#384f62}
+.booking-modes .booking-price{margin-top:auto;padding-top:16px;font-weight:650}
+.booking-modes .booking-times{font-variant-numeric:tabular-nums}
+#stoimost,#budget,#formats{scroll-margin-top:84px}
+.booking-quote{padding-block:30px;border-block:1px solid #ccd7de}
+.booking-quote h2{font-size:clamp(27px,3.2vw,40px)}
+.booking-quote h3,.booking-modes h3{font-size:1.24rem;line-height:1.3}
+.booking-quote h3{margin-top:20px}
+.booking-box h3,.guide #budget h2{margin-top:0}
+.booking-fields:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:20px 0}
+.booking-fields label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:.9375rem;font-weight:650}
+.booking-box .booking-fields :is(select,input){display:block;width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1px solid #7f929f;background:#fff;color:#102638;border-radius:3px;font:400 16px/1.35 system-ui;margin:0}
+.booking-fields :focus-visible{outline:3px solid #a21a27;outline-offset:2px}
+.booking-box .booking-preview,.booking-box output{white-space:pre-line;display:block;background:white;border-left:3px solid #536f86;margin:16px 0;padding:14px 16px;color:#102638}
+.booking-box output{font-weight:650;font-variant-numeric:tabular-nums}
+.booking-box small{display:block;margin-top:12px;color:#40586a;font-size:.9rem}
+.booking-box .button{width:100%}
+.guide #budget{margin:28px 0}
+@media(max-width:760px){.booking-quote,.booking-modes{grid-template-columns:100%}.booking-path{font-size:.84rem}}
